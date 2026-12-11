@@ -1,8 +1,8 @@
 # kafka-flink-clickhouse-grafana
 
 Local streaming analytics pipeline: financial market producers publish to
-Kafka, a PyFlink job parses and batches them into ClickHouse, and Grafana
-reads ClickHouse.
+Kafka, a Java Flink streaming job parses them and writes them to ClickHouse
+in batches, and Grafana reads ClickHouse.
 
 ```
 producers (16) --> Kafka (3 brokers, 13 topics) --> Flink (parse + sink) --> ClickHouse (2 shards x 2 replicas) --> Grafana
@@ -105,11 +105,13 @@ the old TTL.
 
 ## Delivery semantics
 
-The Flink jobs are **at-least-once**. All four groups run the Java DataStream
-job in `flink-jobs/java/`; `ClickHouseSink` buffers up to 2,000 rows or 1 s and
-flushes in `snapshotState()`, so Kafka offsets commit only after the rows reach
-ClickHouse. The sink uses the ClickHouse JDBC driver with batched inserts; a
-failed flush fails the task and the checkpoint is replayed. Replays are
+The Flink jobs are **streaming** (DataStream, no batch execution mode) and
+**at-least-once**. All four groups run the Java job in `flink-jobs/java/`;
+`ClickHouseSink` buffers rows (2,000 rows or 1 s in code; `docker-compose.yml`
+sets 10,000 rows or 2 s) and flushes one JDBC batch per table in
+`snapshotState()`, so Kafka offsets commit only after the rows reach ClickHouse.
+The sink uses the ClickHouse JDBC driver with batched inserts; a failed flush
+fails the task and the checkpoint is replayed. Replays are
 deduplicated by ClickHouse `ReplacingMergeTree` on natural keys
 (`trade_id`, `symbol + ts`, ...). The design, measurements and tuning notes are
 in [`docs/java-sink.md`](docs/java-sink.md).

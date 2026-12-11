@@ -144,7 +144,7 @@ case "${1:-up}" in
     echo "reloaded api and mcp"
     ;;
   down)
-    $COMPOSE stop api mcp $CH_SERVICES
+    $COMPOSE stop api mcp clickhouse-lb $CH_SERVICES
     ;;
   logs)
     $COMPOSE logs -f api mcp

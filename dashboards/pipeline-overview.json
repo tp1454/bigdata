@@ -1,0 +1,487 @@
+{
+  "uid": "pipeline-overview",
+  "title": "Pipeline Overview",
+  "description": "Report view: produce/consume rate, Flink processing rate, stored totals, freshness and checkpoints.",
+  "tags": [
+    "report"
+  ],
+  "timezone": "utc",
+  "refresh": "30s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Rates",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Produce rate per topic",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (topic) (rate(kafka_topic_partition_current_offset[5m]))",
+          "legendFormat": "{{topic}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Flink records in / out per operator",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (operator_name) (flink_taskmanager_job_task_operator_numRecordsInPerSecond)",
+          "legendFormat": "in {{operator_name}}"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (operator_name) (flink_taskmanager_job_task_operator_numRecordsOutPerSecond)",
+          "legendFormat": "out {{operator_name}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Consumer lag per group",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (consumergroup) (kafka_consumergroup_lag{consumergroup=~\"flink_consumer_group_.*\"})",
+          "legendFormat": "{{consumergroup}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "Rows per second per table (5m)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'equities_prices' AS dataset, count() / 300 AS rows_per_second FROM analytics.equities_prices FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'crypto_trades' AS dataset, count() / 300 AS rows_per_second FROM analytics.crypto_trades FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'crypto_market_data' AS dataset, count() / 300 AS rows_per_second FROM analytics.crypto_market_data FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'forex_rates' AS dataset, count() / 300 AS rows_per_second FROM analytics.forex_rates FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'macro_indicators' AS dataset, count() / 300 AS rows_per_second FROM analytics.macro_indicators FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'crypto_ohlcv' AS dataset, count() / 300 AS rows_per_second FROM analytics.crypto_ohlcv FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'corporate_actions' AS dataset, count() / 300 AS rows_per_second FROM analytics.corporate_actions FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'company_filings' AS dataset, count() / 300 AS rows_per_second FROM analytics.company_filings FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'fundamentals' AS dataset, count() / 300 AS rows_per_second FROM analytics.fundamentals FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'insider_transactions' AS dataset, count() / 300 AS rows_per_second FROM analytics.insider_transactions FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'options_metrics' AS dataset, count() / 300 AS rows_per_second FROM analytics.options_metrics FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'institutional_holdings' AS dataset, count() / 300 AS rows_per_second FROM analytics.institutional_holdings FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'symbol_catalog' AS dataset, count() / 300 AS rows_per_second FROM analytics.symbol_catalog FINAL WHERE ingested_at >= now() - INTERVAL 5 MINUTE\nUNION ALL SELECT 'pipeline_errors' AS dataset, count() / 300 AS rows_per_second FROM analytics.pipeline_errors WHERE ts >= now() - INTERVAL 5 MINUTE"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Totals",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "panels": []
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Total messages per topic",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (topic) (kafka_topic_partition_current_offset)",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Total rows per table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT replaceAll(table, '_local', '') AS dataset, sum(rows) AS rows\nFROM (\n    SELECT DISTINCT table, partition, name, rows\n    FROM clusterAllReplicas('analytics_cluster', system.parts)\n    WHERE active AND database = 'analytics' AND endsWith(table, '_local')\n)\nGROUP BY dataset\nORDER BY rows DESC"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "row",
+      "title": "Freshness and checkpoints",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "panels": []
+    },
+    {
+      "id": 10,
+      "type": "bargauge",
+      "title": "Seconds since last write per table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'equities_prices' AS dataset, dateDiff('second', max(ts), now()) AS seconds_ago FROM analytics.equities_prices\nUNION ALL SELECT 'crypto_trades' AS dataset, dateDiff('second', max(timestamp), now()) AS seconds_ago FROM analytics.crypto_trades\nUNION ALL SELECT 'crypto_market_data' AS dataset, dateDiff('second', max(timestamp), now()) AS seconds_ago FROM analytics.crypto_market_data\nUNION ALL SELECT 'forex_rates' AS dataset, dateDiff('second', max(timestamp), now()) AS seconds_ago FROM analytics.forex_rates\nUNION ALL SELECT 'macro_indicators' AS dataset, dateDiff('second', max(timestamp), now()) AS seconds_ago FROM analytics.macro_indicators\nUNION ALL SELECT 'crypto_ohlcv' AS dataset, dateDiff('second', max(timestamp), now()) AS seconds_ago FROM analytics.crypto_ohlcv\nUNION ALL SELECT 'corporate_actions' AS dataset, dateDiff('second', max(action_date), now()) AS seconds_ago FROM analytics.corporate_actions\nUNION ALL SELECT 'company_filings' AS dataset, dateDiff('second', max(filing_date), now()) AS seconds_ago FROM analytics.company_filings\nUNION ALL SELECT 'fundamentals' AS dataset, dateDiff('second', max(end_date), now()) AS seconds_ago FROM analytics.fundamentals\nUNION ALL SELECT 'insider_transactions' AS dataset, dateDiff('second', max(transaction_date), now()) AS seconds_ago FROM analytics.insider_transactions\nUNION ALL SELECT 'options_metrics' AS dataset, dateDiff('second', max(timestamp), now()) AS seconds_ago FROM analytics.options_metrics\nUNION ALL SELECT 'institutional_holdings' AS dataset, dateDiff('second', max(filing_date), now()) AS seconds_ago FROM analytics.institutional_holdings\nUNION ALL SELECT 'symbol_catalog' AS dataset, dateDiff('second', max(ingested_at), now()) AS seconds_ago FROM analytics.symbol_catalog\nUNION ALL SELECT 'pipeline_errors' AS dataset, dateDiff('second', max(ts), now()) AS seconds_ago FROM analytics.pipeline_errors"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Checkpoint duration",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 35
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (job_name) (flink_jobmanager_job_lastCheckpointDuration)",
+          "legendFormat": "{{job_name}}"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Failed checkpoints (1h)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 35
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(increase(flink_jobmanager_job_numberOfFailedCheckpoints[1h]))",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "Scrape targets up",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 35
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(up{job=~\"kafka-exporter|flink-.*\"})",
+          "instant": true,
+          "range": false
+        }
+      ]
+    }
+  ]
+}

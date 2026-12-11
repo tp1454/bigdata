@@ -345,12 +345,23 @@ services:
       start_period: 20s
     networks: [streaming]
 
+  clickhouse-lb:
+    image: haproxy:2.9-alpine
+    container_name: clickhouse-lb
+    restart: unless-stopped
+    volumes:
+      - ./configs/haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    networks: [streaming]
+
   api:
     build: ./api
     container_name: api
     restart: unless-stopped
     environment:
-      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_URL: http://clickhouse-lb:8123
       CLICKHOUSE_USER: ${CLICKHOUSE_READ_USER:-reader}
       CLICKHOUSE_PASSWORD: ${CLICKHOUSE_READ_PASSWORD:-${CLICKHOUSE_PASSWORD}}
       CLICKHOUSE_DB: ${CLICKHOUSE_DB:-analytics}
@@ -359,6 +370,8 @@ services:
     depends_on:
       clickhouse:
         condition: service_healthy
+      clickhouse-lb:
+        condition: service_started
     networks: [streaming]
 
   mcp:
@@ -493,6 +506,23 @@ services:
     restart: "no"
     command: python -m src.loadgen --rate 500 --duration 60
 
+  rampgen:
+    <<: *producer
+    container_name: rampgen
+    profiles: [load]
+    restart: "no"
+    volumes:
+      - ./data:/data:ro
+      - ./docs/data:/out
+    environment:
+      <<: *producer-env
+      CLICKHOUSE_URL: http://clickhouse-lb:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_READ_USER:-reader}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_READ_PASSWORD:-${CLICKHOUSE_PASSWORD}}
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-analytics}
+      PROMETHEUS_URL: http://prometheus:9090
+    command: ["python", "-m", "src.ramp_replay", "--dry-run"]
+
   # ==========================================
   # FLINK CLUSTER
   # ==========================================
@@ -571,6 +601,8 @@ services:
       CLICKHOUSE_DB: ${CLICKHOUSE_DB:-analytics}
       FLINK_PARALLELISM: ${FLINK_PARALLELISM:-1}
       TASKMANAGER_SLOTS: ${TASKMANAGER_SLOTS:-4}
+      CLICKHOUSE_BATCH_SIZE: ${CLICKHOUSE_BATCH_SIZE:-10000}
+      CLICKHOUSE_FLUSH_MS: ${CLICKHOUSE_FLUSH_MS:-2000}
       CHECKPOINT_TIMEOUT_MS: ${CHECKPOINT_TIMEOUT_MS:-600000}
       CHECKPOINT_INTERVAL_MS: ${CHECKPOINT_INTERVAL_MS:-60000}
     entrypoint: ["/bin/bash", "-c"]

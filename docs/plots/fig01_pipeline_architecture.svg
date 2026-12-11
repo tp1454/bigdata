@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684pt" height="269.424pt" viewBox="0 0 684 269.424" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-22T15:00:21.587909</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 269.424 
+L 684 269.424 
+L 684 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.9224 211.7988 
+L 121.7016 211.7988 
+Q 129.7368 211.7988 129.7368 204.8436 
+L 129.7368 47.1924 
+Q 129.7368 40.2372 121.7016 40.2372 
+L 19.9224 40.2372 
+Q 11.8872 40.2372 11.8872 47.1924 
+L 11.8872 204.8436 
+Q 11.8872 211.7988 19.9224 211.7988 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #e8f1fa; stroke: #0072b2; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 153.8424 211.7988 
+L 242.2296 211.7988 
+Q 250.2648 211.7988 250.2648 204.8436 
+L 250.2648 47.1924 
+Q 250.2648 40.2372 242.2296 40.2372 
+L 153.8424 40.2372 
+Q 145.8072 40.2372 145.8072 47.1924 
+L 145.8072 204.8436 
+Q 145.8072 211.7988 153.8424 211.7988 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #fdf2e0; stroke: #e69f00; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 274.3704 211.7988 
+L 362.7576 211.7988 
+Q 370.7928 211.7988 370.7928 204.8436 
+L 370.7928 47.1924 
+Q 370.7928 40.2372 362.7576 40.2372 
+L 274.3704 40.2372 
+Q 266.3352 40.2372 266.3352 47.1924 
+L 266.3352 204.8436 
+Q 266.3352 211.7988 274.3704 211.7988 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #e6f5ef; stroke: #009e73; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 394.8984 211.7988 
+L 543.5496 211.7988 
+Q 551.5848 211.7988 551.5848 204.8436 
+L 551.5848 47.1924 
+Q 551.5848 40.2372 543.5496 40.2372 
+L 394.8984 40.2372 
+Q 386.8632 40.2372 386.8632 47.1924 
+L 386.8632 204.8436 
+Q 386.8632 211.7988 394.8984 211.7988 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #efeaf7; stroke: #6a4c93; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 408.2904 148.0428 
+L 530.1576 148.0428 
+Q 538.1928 148.0428 538.1928 141.0876 
+L 538.1928 81.9684 
+Q 538.1928 75.0132 530.1576 75.0132 
+L 408.2904 75.0132 
+Q 400.2552 75.0132 400.2552 81.9684 
+L 400.2552 141.0876 
+Q 400.2552 148.0428 408.2904 148.0428 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #dcd3f0; stroke: #6a4c93; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 408.2904 206.0028 
+L 530.1576 206.0028 
+Q 538.1928 206.0028 538.1928 199.0476 
+L 538.1928 160.2144 
+Q 538.1928 153.2592 530.1576 153.2592 
+L 408.2904 153.2592 
+Q 400.2552 153.2592 400.2552 160.2144 
+L 400.2552 199.0476 
+Q 400.2552 206.0028 408.2904 206.0028 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #f4f1fb; stroke: #6a4c93; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 469.224 148.301752 
+Q 469.224 150.071282 469.224 150.499172 
+" clip-path="url(#pc1c7307966)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 471.624 145.699172 
+L 469.224 150.499172 
+L 466.824 145.699172 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #4d4d4d; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 582.3864 211.7988 
+L 664.0776 211.7988 
+Q 672.1128 211.7988 672.1128 204.8436 
+L 672.1128 47.1924 
+Q 672.1128 40.2372 664.0776 40.2372 
+L 582.3864 40.2372 
+Q 574.3512 40.2372 574.3512 47.1924 
+L 574.3512 204.8436 
+Q 574.3512 211.7988 582.3864 211.7988 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #f2f2f2; stroke: #7a7a7a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 133.747044 126.018 
+Q 138.777507 126.018 142.466329 126.018 
+" clip-path="url(#pc1c7307966)" style="fill: none; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 137.666329 123.618 
+L 142.466329 126.018 
+L 137.666329 128.418 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 254.275044 126.018 
+Q 259.305507 126.018 262.994329 126.018 
+" clip-path="url(#pc1c7307966)" style="fill: none; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 258.194329 123.618 
+L 262.994329 126.018 
+L 258.194329 128.418 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 374.803044 126.018 
+Q 379.833507 126.018 383.522329 126.018 
+" clip-path="url(#pc1c7307966)" style="fill: none; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 378.722329 123.618 
+L 383.522329 126.018 
+L 378.722329 128.418 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 555.592837 126.018 
+Q 563.971359 126.018 571.00824 126.018 
+" clip-path="url(#pc1c7307966)" style="fill: none; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 566.20824 123.618 
+L 571.00824 126.018 
+L 566.20824 128.418 
+z
+" clip-path="url(#pc1c7307966)" style="fill: #4d4d4d; stroke: #4d4d4d; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #222222" x="70.812" y="59.247394" transform="rotate(-0 70.812 59.247394)">Producers</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(25.756313 75.84435)">Yahoo Finance (equities)</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(27.46575 86.472225)">Binance (trades, klines)</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(24.867 96.912225)">CoinGecko (market data)</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(37.538438 107.51535)">SEC EDGAR / 13F</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(35.040938 117.4896)">BLS + US Treasury</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(18.492188 128.232225)">Yahoo futures (commodities)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #222222" x="198.036" y="59.247394" transform="rotate(-0 198.036 59.247394)">Kafka</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(165.436312 76.102537)">3 brokers, RF = 3</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(181.377563 86.220787)">13 topics</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(176.900062 96.660787)">3 partitions</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(152.35875 107.16435)">compact + 30d retention</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(168.038437 117.553162)">loadgen harness</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #222222" x="318.564" y="59.247394" transform="rotate(-0 318.564 59.247394)">Flink</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(292.236188 75.7296)">4 topic groups</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(288.96075 86.146537)">equities · crypto</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(278.791313 97.42185)">fundamentals · macro</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(292.737938 107.113162)">checkpointing</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(286.539188 118.30185)">at-least-once sink</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #222222" x="469.224" y="59.247394" transform="rotate(-0 469.224 59.247394)">ClickHouse analytics_cluster</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #333333" x="469.224" y="65.994075" transform="rotate(-0 469.224 65.994075)">2 shards × 2 replicas · Keeper</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #222222" x="469.224" y="94.023394" transform="rotate(-0 469.224 94.023394)">Hot: ReplicatedMergeTree</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(434.693813 110.569162)">shard 1: by symbol</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(432.606938 120.960225)">shard 2: by trade_id</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(425.601563 131.50035)">FINAL dedupes on read</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #222222" x="469.224" y="172.269394" transform="rotate(-0 469.224 172.269394)">Cold: S3Proxy tier</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(427.997813 188.86635)">TTL moves older parts</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(424.566 199.255162)">90d hot → 10y reference</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #222222" x="623.232" y="59.247394" transform="rotate(-0 623.232 59.247394)">Query layer</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(586.292625 76.54185)">Grafana dashboards</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(594.46575 86.220787)">REST API /api/*</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(583.938 96.673162)">Alpha Vantage /query</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(595.910813 107.352225)">MCP (52 tools)</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Serif', serif; fill: #333333" transform="translate(573.863625 118.30185)">Distributed + FINAL reads</text>
+   </g>
+   <g id="text_15">
+    <text style="font-style: italic; font-size: 8px; font-family: 'DejaVu Serif', serif; text-anchor: middle; fill: #444444" x="342" y="245.755237" transform="rotate(-0 342 245.755237)">Producers → Kafka → Flink (at-least-once sink) → ClickHouse (2×2, tiered) → dashboards, REST, Alpha Vantage, MCP</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc1c7307966">
+   <rect x="7.2" y="7.2" width="669.6" height="255.024"/>
+  </clipPath>
+ </defs>
+</svg>

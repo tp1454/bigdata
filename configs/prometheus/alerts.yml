@@ -17,6 +17,14 @@ groups:
         annotations:
           summary: "{{ $labels.job }} scrape target is down"
 
+      - alert: PipelineDataStale
+        expr: pipeline_freshness_seconds{table=~"equities_prices|crypto_trades|forex_rates|crypto_market_data"} > 900
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.table }} has not been updated for {{ $value }} seconds"
+
       - alert: FlinkCheckpointFailing
         expr: increase(flink_jobmanager_job_numberOfFailedCheckpoints[10m]) > 0
         for: 1m

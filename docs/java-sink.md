@@ -3,7 +3,8 @@
 Status: implemented on `feat/java-crypto-sink`. All four Flink groups
 (`equities`, `crypto`, `fundamentals`, `macro`) are submitted as the Java
 DataStream job. The Python PyFlink job was removed; `src/config.py` only
-supplies the group list to the submit script.
+supplies the group list to the submit script. The job is streaming, not a Flink
+batch job: "batch" below means the sink's JDBC write buffer.
 
 ## Why this change
 
@@ -28,9 +29,10 @@ A plain Python consumer outside Flink could batch and commit offsets after the
 insert, but inside Flink the safe hook is Java. The Java sink gives both:
 checkpoint-safe at-least-once and large batches.
 
-Producer batching already existed for crypto (200 trades / 1 s message) and for
-multi-row messages (statement line items). It does not help single-row topics
-(equities, forex, macro, actions, insider, SEC filings-per-filing).
+Producer batching already existed for crypto (up to 8,000 trades / 1 s message;
+`loadgen` defaults to 200) and for multi-row messages (statement line items). It
+does not help single-row topics (equities, forex, macro, actions, insider, SEC
+filings-per-filing).
 
 ## What was built
 
@@ -42,9 +44,10 @@ multi-row messages (statement line items). It does not help single-row topics
   - `MessageParser` — all 13 topics; filings expand one row per filing,
     statements expand line items, insider keeps nullable `value`, parse errors
     go to `pipeline_errors`.
-  - `ClickHouseSink` — buffers up to **2,000 rows or 1 s** (the interval is a
-    processing-time timer, so idle topics still flush), one JDBC batch per
-    table, flushes in `snapshotState()`, 14 target tables.
+  - `ClickHouseSink` — buffers rows (**2,000 or 1 s** in code;
+    `docker-compose.yml` overrides to 10,000 or 2 s), one JDBC batch per table,
+    flushes in `snapshotState()`, 14 target tables. The interval is a
+    processing-time timer, so idle topics still flush.
   - `ClickHouseRow` — `(table, values...)`.
   - `src/test/.../MessageParserTest` — fixtures for every topic and the error
     path; the tests run in the image build.
@@ -60,8 +63,10 @@ Rollout fixes found on the way: the connector must be the distribution's
 shaded Kafka connector (`OffsetResetStrategy`), Jackson `core`/`databind` must
 both be 2.17.2, `httpclient5` is required by `clickhouse-jdbc`, the insider
 parser must accept empty `transaction`/`ownership` like Python, `transaction`
-must be backtick-quoted for the JDBC parser, and the batch must stay at 2,000
-because a 10,000-row batch hit ClickHouse's 2.7 GiB query limit.
+must be backtick-quoted for the JDBC parser. The safe measured batch was 2,000
+rows: a 10,000-row batch hit ClickHouse's 2.7 GiB query limit on the 3 GiB
+nodes used here. `docker-compose.yml` now defaults to 10,000/2 s, so watch
+`MEMORY_LIMIT_EXCEEDED` and lower `CLICKHOUSE_BATCH_SIZE` if it fires.
 
 ## Measured results
 
@@ -111,8 +116,8 @@ Python job's per-message inserts stalled the barrier and the lag stayed.
 
 | Knob | Default | Effect |
 |---|---|---|
-| `CLICKHOUSE_BATCH_SIZE` | 2000 | rows per batch; raise for throughput, lower if ClickHouse hits its memory limit |
-| `CLICKHOUSE_FLUSH_MS` | 1000 | timer interval; maximum time a row waits in the sink |
+| `CLICKHOUSE_BATCH_SIZE` | 2000 code / 10000 compose | rows per batch; raise for throughput, lower if ClickHouse hits its memory limit |
+| `CLICKHOUSE_FLUSH_MS` | 1000 code / 2000 compose | timer interval; maximum time a row waits in the sink |
 | `CHECKPOINT_INTERVAL_MS` | 60000 | offset commit cadence / at-least-once replay window |
 | `CHECKPOINT_TIMEOUT_MS` | 1800000 | must survive the first big backlog on a cold start |
 | `FLINK_PARALLELISM` | 3 | bounded by the topic partitions and key skew |
@@ -138,8 +143,9 @@ run in `docker compose build`.
   in `open()` to remove the secret from the serialized job.
 - **No reconnect.** One JDBC connection per subtask; a dropped connection fails
   the task and replays.
-- **Batch/CH memory coupling.** Raising the batch above ~2,000 on 3 GiB nodes
-  can hit `MEMORY_LIMIT_EXCEEDED`; scale ClickHouse memory first.
+- **Batch/CH memory coupling.** The measured-safe batch was ~2,000 on 3 GiB
+  nodes; the compose override of 10,000 can hit `MEMORY_LIMIT_EXCEEDED`.
+  Scale ClickHouse memory first or lower `CLICKHOUSE_BATCH_SIZE`.
 - **1 s flush latency** for low-rate topics; acceptable for this pipeline.
 - **The topic-group list lives only in `config.py`.** The submit script passes
   each group's topics in `FLINK_TOPICS`; the jar has no second copy.

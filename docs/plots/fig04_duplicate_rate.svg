@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="489.080078pt" height="278.759141pt" viewBox="0 0 489.080078 278.759141" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-22T15:00:23.230146</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 278.759141 
+L 489.080078 278.759141 
+L 489.080078 0 
+L -0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 91.280078 242.558437 
+L 481.880078 242.558437 
+L 481.880078 20.798437 
+L 91.280078 20.798437 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 91.280078 232.478437 
+L 91.677298 232.478437 
+L 91.677298 198.878437 
+L 91.280078 198.878437 
+z
+" clip-path="url(#p64a3a7cb4e)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 91.280078 176.478437 
+L 94.193027 176.478437 
+L 94.193027 142.878437 
+L 91.280078 142.878437 
+z
+" clip-path="url(#p64a3a7cb4e)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 91.280078 120.478438 
+L 160.926044 120.478438 
+L 160.926044 86.878438 
+L 91.280078 86.878438 
+z
+" clip-path="url(#p64a3a7cb4e)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 91.280078 64.478438 
+L 422.297027 64.478438 
+L 422.297027 30.878438 
+L 91.280078 30.878438 
+z
+" clip-path="url(#p64a3a7cb4e)" style="fill: #d55e00"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mbc80fb0cd4" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbc80fb0cd4" x="91.280078" y="242.558437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="91.280078" y="256.396328" transform="rotate(-0 91.280078 256.396328)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mbc80fb0cd4" x="157.483468" y="242.558437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="157.483468" y="256.396328" transform="rotate(-0 157.483468 256.396328)">5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mbc80fb0cd4" x="223.686858" y="242.558437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="223.686858" y="256.396328" transform="rotate(-0 223.686858 256.396328)">10</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mbc80fb0cd4" x="289.890248" y="242.558437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="289.890248" y="256.396328" transform="rotate(-0 289.890248 256.396328)">15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mbc80fb0cd4" x="356.093637" y="242.558437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="356.093637" y="256.396328" transform="rotate(-0 356.093637 256.396328)">20</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mbc80fb0cd4" x="422.297027" y="242.558437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="422.297027" y="256.396328" transform="rotate(-0 422.297027 256.396328)">25</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="286.580078" y="269.397031" transform="rotate(-0 286.580078 269.397031)">duplicate rows (% of the 7-day window)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="m70acd6a1c9" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m70acd6a1c9" x="91.280078" y="215.678437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7.5px; font-family: 'DejaVu Serif', serif; text-anchor: end" x="84.280078" y="218.527559" transform="rotate(-0 84.280078 218.527559)">equities_prices</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m70acd6a1c9" x="91.280078" y="159.678437" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7.5px; font-family: 'DejaVu Serif', serif; text-anchor: end" x="84.280078" y="162.527852" transform="rotate(-0 84.280078 162.527852)">crypto_trades</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m70acd6a1c9" x="91.280078" y="103.678438" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7.5px; font-family: 'DejaVu Serif', serif; text-anchor: end" x="84.280078" y="106.527852" transform="rotate(-0 84.280078 106.527852)">insider_transactions</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m70acd6a1c9" x="91.280078" y="47.678438" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7.5px; font-family: 'DejaVu Serif', serif; text-anchor: end" x="84.280078" y="50.527559" transform="rotate(-0 84.280078 50.527559)">corporate_actions</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 91.280078 242.558437 
+L 91.280078 20.798438 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 91.280078 242.558437 
+L 481.880078 242.558437 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7px; font-family: 'DejaVu Serif', serif; text-anchor: start" x="94.987468" y="217.496797" transform="rotate(-0 94.987468 217.496797)">0.03%</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'DejaVu Serif', serif; text-anchor: start" x="97.503197" y="161.496797" transform="rotate(-0 97.503197 161.496797)">0.22%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7px; font-family: 'DejaVu Serif', serif; text-anchor: start" x="164.236214" y="105.496797" transform="rotate(-0 164.236214 105.496797)">5.26%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'DejaVu Serif', serif; text-anchor: start" x="425.607197" y="49.496797" transform="rotate(-0 425.607197 49.496797)">25.00%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Serif', serif; text-anchor: middle" x="286.580078" y="14.798437" transform="rotate(-0 286.580078 14.798437)">At-least-once delivery leaves duplicate rows before merge</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p64a3a7cb4e">
+   <rect x="91.280078" y="20.798437" width="390.6" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>

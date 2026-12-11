@@ -1,0 +1,428 @@
+{
+  "uid": "data-quality",
+  "title": "Data Quality and Lag",
+  "description": "Report view: dead letters, duplicates, nulls, end-to-end lag, invalid values and processing gaps.",
+  "tags": [
+    "report"
+  ],
+  "timezone": "utc",
+  "refresh": "30s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Errors",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "Dead letters by topic (24h)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT topic, count() AS errors FROM analytics.pipeline_errors WHERE ts >= now() - INTERVAL 1 DAY GROUP BY topic ORDER BY errors DESC"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Dead letter rate",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 1,
+          "rawSql": "SELECT toStartOfHour(ts) AS time, count() AS dead_letters FROM analytics.pipeline_errors WHERE $__timeFilter(ts) GROUP BY time ORDER BY time"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "row",
+      "title": "Duplicates and nulls",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "panels": []
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "Duplicate rate per table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'equities_prices' AS dataset, if(count() = 0, 0, round((count() - uniqExact(symbol, ts)) / count() * 100, 2)) AS duplicate_pct FROM analytics.equities_prices WHERE $__timeFilter(ts)\nUNION ALL SELECT 'crypto_trades' AS dataset, if(count() = 0, 0, round((count() - uniqExact(source, symbol, trade_id)) / count() * 100, 2)) AS duplicate_pct FROM analytics.crypto_trades WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'crypto_market_data' AS dataset, if(count() = 0, 0, round((count() - uniqExact(source, symbol, timestamp)) / count() * 100, 2)) AS duplicate_pct FROM analytics.crypto_market_data WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'forex_rates' AS dataset, if(count() = 0, 0, round((count() - uniqExact(source, pair, timestamp)) / count() * 100, 2)) AS duplicate_pct FROM analytics.forex_rates WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'macro_indicators' AS dataset, if(count() = 0, 0, round((count() - uniqExact(source, indicator, timestamp)) / count() * 100, 2)) AS duplicate_pct FROM analytics.macro_indicators WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'crypto_ohlcv' AS dataset, if(count() = 0, 0, round((count() - uniqExact(source, symbol, interval, timestamp)) / count() * 100, 2)) AS duplicate_pct FROM analytics.crypto_ohlcv WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'corporate_actions' AS dataset, if(count() = 0, 0, round((count() - uniqExact(symbol, action, action_date)) / count() * 100, 2)) AS duplicate_pct FROM analytics.corporate_actions WHERE $__timeFilter(action_date)\nUNION ALL SELECT 'company_filings' AS dataset, if(count() = 0, 0, round((count() - uniqExact(cik, accession_number)) / count() * 100, 2)) AS duplicate_pct FROM analytics.company_filings WHERE $__timeFilter(filing_date)\nUNION ALL SELECT 'fundamentals' AS dataset, if(count() = 0, 0, round((count() - uniqExact(symbol, statement, period, end_date, line_item)) / count() * 100, 2)) AS duplicate_pct FROM analytics.fundamentals WHERE $__timeFilter(end_date)\nUNION ALL SELECT 'insider_transactions' AS dataset, if(count() = 0, 0, round((count() - uniqExact(symbol, insider, transaction_date, shares)) / count() * 100, 2)) AS duplicate_pct FROM analytics.insider_transactions WHERE $__timeFilter(transaction_date)\nUNION ALL SELECT 'options_metrics' AS dataset, if(count() = 0, 0, round((count() - uniqExact(symbol, expiry, timestamp)) / count() * 100, 2)) AS duplicate_pct FROM analytics.options_metrics WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'institutional_holdings' AS dataset, if(count() = 0, 0, round((count() - uniqExact(filer_cik, accession_number, cusip)) / count() * 100, 2)) AS duplicate_pct FROM analytics.institutional_holdings WHERE $__timeFilter(filing_date)\nUNION ALL SELECT 'symbol_catalog' AS dataset, if(count() = 0, 0, round((count() - uniqExact(symbol)) / count() * 100, 2)) AS duplicate_pct FROM analytics.symbol_catalog WHERE $__timeFilter(ingested_at)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "bargauge",
+      "title": "Null rate per column",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'crypto_market_data.market_cap' AS column, if(count() = 0, 0, round(countIf(market_cap IS NULL) / count() * 100, 2)) AS null_pct FROM analytics.crypto_market_data WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'crypto_market_data.volume_24h' AS column, if(count() = 0, 0, round(countIf(volume_24h IS NULL) / count() * 100, 2)) AS null_pct FROM analytics.crypto_market_data WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'company_filings.entity_name' AS column, if(count() = 0, 0, round(countIf(entity_name IS NULL) / count() * 100, 2)) AS null_pct FROM analytics.company_filings WHERE $__timeFilter(filing_date)\nUNION ALL SELECT 'company_filings.sic' AS column, if(count() = 0, 0, round(countIf(sic IS NULL) / count() * 100, 2)) AS null_pct FROM analytics.company_filings WHERE $__timeFilter(filing_date)\nUNION ALL SELECT 'company_filings.primary_document' AS column, if(count() = 0, 0, round(countIf(primary_document IS NULL) / count() * 100, 2)) AS null_pct FROM analytics.company_filings WHERE $__timeFilter(filing_date)\nUNION ALL SELECT 'insider_transactions.value' AS column, if(count() = 0, 0, round(countIf(value IS NULL) / count() * 100, 2)) AS null_pct FROM analytics.insider_transactions WHERE $__timeFilter(transaction_date)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "row",
+      "title": "Latency and validity",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 19
+      },
+      "panels": []
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "End-to-end lag (p50 / p95)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 0,
+        "y": 20
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'equities_prices' AS dataset, round(quantile(0.5)(dateDiff('second', ts, ingested_at)), 1) AS p50_seconds, round(quantile(0.95)(dateDiff('second', ts, ingested_at)), 1) AS p95_seconds FROM analytics.equities_prices FINAL WHERE $__timeFilter(ts)\nUNION ALL SELECT 'crypto_trades' AS dataset, round(quantile(0.5)(dateDiff('second', timestamp, ingested_at)), 1) AS p50_seconds, round(quantile(0.95)(dateDiff('second', timestamp, ingested_at)), 1) AS p95_seconds FROM analytics.crypto_trades FINAL WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'crypto_market_data' AS dataset, round(quantile(0.5)(dateDiff('second', timestamp, ingested_at)), 1) AS p50_seconds, round(quantile(0.95)(dateDiff('second', timestamp, ingested_at)), 1) AS p95_seconds FROM analytics.crypto_market_data FINAL WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'forex_rates' AS dataset, round(quantile(0.5)(dateDiff('second', timestamp, ingested_at)), 1) AS p50_seconds, round(quantile(0.95)(dateDiff('second', timestamp, ingested_at)), 1) AS p95_seconds FROM analytics.forex_rates FINAL WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'crypto_ohlcv' AS dataset, round(quantile(0.5)(dateDiff('second', timestamp, ingested_at)), 1) AS p50_seconds, round(quantile(0.95)(dateDiff('second', timestamp, ingested_at)), 1) AS p95_seconds FROM analytics.crypto_ohlcv FINAL WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'options_metrics' AS dataset, round(quantile(0.5)(dateDiff('second', timestamp, ingested_at)), 1) AS p50_seconds, round(quantile(0.95)(dateDiff('second', timestamp, ingested_at)), 1) AS p95_seconds FROM analytics.options_metrics FINAL WHERE $__timeFilter(timestamp)"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "bargauge",
+      "title": "Invalid rows",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 10,
+        "y": 20
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'equities_prices' AS dataset, countIf(close <= 0 OR high < low) AS invalid_rows FROM analytics.equities_prices FINAL WHERE $__timeFilter(ts)\nUNION ALL SELECT 'crypto_trades' AS dataset, countIf(price <= 0 OR quantity < 0) AS invalid_rows FROM analytics.crypto_trades FINAL WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'crypto_ohlcv' AS dataset, countIf(close <= 0 OR high < low) AS invalid_rows FROM analytics.crypto_ohlcv FINAL WHERE $__timeFilter(timestamp)\nUNION ALL SELECT 'forex_rates' AS dataset, countIf(rate <= 0) AS invalid_rows FROM analytics.forex_rates FINAL WHERE $__timeFilter(timestamp)"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Failed checkpoints (1h)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 20
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(increase(flink_jobmanager_job_numberOfFailedCheckpoints[1h]))",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Gaps",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Crypto trades per minute",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 29
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 1,
+          "rawSql": "SELECT toStartOfMinute(timestamp) AS time, count() AS trades FROM analytics.crypto_trades WHERE $__timeFilter(timestamp) GROUP BY time ORDER BY time"
+        }
+      ]
+    }
+  ]
+}

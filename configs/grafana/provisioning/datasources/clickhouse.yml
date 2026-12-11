@@ -8,7 +8,7 @@ datasources:
     isDefault: true
     editable: false
     jsonData:
-      host: clickhouse
+      host: clickhouse-lb
       port: 8123
       protocol: http
       username: ${CLICKHOUSE_USER}

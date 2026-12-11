@@ -1,0 +1,379 @@
+{
+  "uid": "data-variety",
+  "title": "Data Variety and Coverage",
+  "description": "Report view: what the pipeline stores, per-table volume, dimensions and time coverage.",
+  "tags": [
+    "report"
+  ],
+  "timezone": "utc",
+  "refresh": "30s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Volume and dimensions",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "Rows per table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT replaceAll(table, '_local', '') AS dataset, sum(rows) AS rows\nFROM (\n    SELECT DISTINCT table, partition, name, rows\n    FROM clusterAllReplicas('analytics_cluster', system.parts)\n    WHERE active AND database = 'analytics' AND endsWith(table, '_local')\n)\nGROUP BY dataset\nORDER BY rows DESC"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Distinct dimensions",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'Equity symbols' AS dimension, uniqExact(symbol) AS count FROM analytics.equities_prices\nUNION ALL SELECT 'Crypto pairs', uniqExact(symbol) FROM analytics.crypto_trades\nUNION ALL SELECT 'Crypto coins (market)', uniqExact(symbol) FROM analytics.crypto_market_data\nUNION ALL SELECT 'Crypto candles', uniqExact(symbol) FROM analytics.crypto_ohlcv\nUNION ALL SELECT 'Forex pairs', uniqExact(pair) FROM analytics.forex_rates\nUNION ALL SELECT 'Macro indicators', uniqExact(indicator) FROM analytics.macro_indicators\nUNION ALL SELECT 'Commodities', uniqExact(indicator) FROM analytics.macro_indicators WHERE indicator LIKE 'COMMODITY_%'\nUNION ALL SELECT 'Option expiries', uniqExact(expiry) FROM analytics.options_metrics\nUNION ALL SELECT 'Fundamental symbols', uniqExact(symbol) FROM analytics.fundamentals\nUNION ALL SELECT 'Statement line items', uniqExact(line_item) FROM analytics.fundamentals\nUNION ALL SELECT 'Insiders', uniqExact(insider) FROM analytics.insider_transactions\nUNION ALL SELECT '13F filers', uniqExact(filer_cik) FROM analytics.institutional_holdings\nUNION ALL SELECT 'Filing CIKs', uniqExact(cik) FROM analytics.company_filings\nUNION ALL SELECT 'Filing forms', uniqExact(form) FROM analytics.company_filings\nUNION ALL SELECT 'Catalogue symbols', uniqExact(symbol) FROM analytics.symbol_catalog\nUNION ALL SELECT 'ETFs', uniqExact(symbol) FROM analytics.symbol_catalog WHERE etf = 1\nUNION ALL SELECT 'Corporate action types', uniqExact(action) FROM analytics.corporate_actions"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "row",
+      "title": "Composition",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 11
+      },
+      "panels": []
+    },
+    {
+      "id": 5,
+      "type": "piechart",
+      "title": "Asset type (symbol catalogue)",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 12
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT if(etf = 1, 'ETF', 'Stock') AS asset_type, uniqExact(symbol) AS symbols FROM analytics.symbol_catalog FINAL GROUP BY asset_type"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "piechart",
+      "title": "Crypto trades by source",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 8,
+        "y": 12
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT source, count() AS rows FROM analytics.crypto_trades FINAL GROUP BY source ORDER BY rows DESC"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "bargauge",
+      "title": "Top crypto symbols by trades",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 12
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT symbol, count() AS trades FROM analytics.crypto_trades FINAL WHERE $__timeFilter(timestamp) GROUP BY symbol ORDER BY trades DESC LIMIT 10"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "Time coverage",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 21
+      },
+      "panels": []
+    },
+    {
+      "id": 9,
+      "type": "bargauge",
+      "title": "Days covered per table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 0,
+        "y": 22
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "d"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'equities_prices' AS dataset, dateDiff('day', min(ts), max(ts)) AS days FROM analytics.equities_prices\nUNION ALL SELECT 'crypto_trades' AS dataset, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.crypto_trades\nUNION ALL SELECT 'crypto_market_data' AS dataset, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.crypto_market_data\nUNION ALL SELECT 'forex_rates' AS dataset, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.forex_rates\nUNION ALL SELECT 'macro_indicators' AS dataset, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.macro_indicators\nUNION ALL SELECT 'crypto_ohlcv' AS dataset, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.crypto_ohlcv\nUNION ALL SELECT 'corporate_actions' AS dataset, dateDiff('day', min(action_date), max(action_date)) AS days FROM analytics.corporate_actions\nUNION ALL SELECT 'company_filings' AS dataset, dateDiff('day', min(filing_date), max(filing_date)) AS days FROM analytics.company_filings\nUNION ALL SELECT 'fundamentals' AS dataset, dateDiff('day', min(end_date), max(end_date)) AS days FROM analytics.fundamentals\nUNION ALL SELECT 'insider_transactions' AS dataset, dateDiff('day', min(transaction_date), max(transaction_date)) AS days FROM analytics.insider_transactions\nUNION ALL SELECT 'options_metrics' AS dataset, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.options_metrics\nUNION ALL SELECT 'institutional_holdings' AS dataset, dateDiff('day', min(filing_date), max(filing_date)) AS days FROM analytics.institutional_holdings\nUNION ALL SELECT 'symbol_catalog' AS dataset, dateDiff('day', min(ingested_at), max(ingested_at)) AS days FROM analytics.symbol_catalog\nUNION ALL SELECT 'pipeline_errors' AS dataset, dateDiff('day', min(ts), max(ts)) AS days FROM analytics.pipeline_errors"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Coverage window per table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "clickhouse"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 10,
+        "y": 22
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "queryType": "sql",
+          "editorMode": "code",
+          "format": 2,
+          "rawSql": "SELECT 'equities_prices' AS dataset, min(ts) AS first_event, max(ts) AS last_event, dateDiff('day', min(ts), max(ts)) AS days FROM analytics.equities_prices\nUNION ALL SELECT 'crypto_trades' AS dataset, min(timestamp) AS first_event, max(timestamp) AS last_event, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.crypto_trades\nUNION ALL SELECT 'crypto_market_data' AS dataset, min(timestamp) AS first_event, max(timestamp) AS last_event, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.crypto_market_data\nUNION ALL SELECT 'forex_rates' AS dataset, min(timestamp) AS first_event, max(timestamp) AS last_event, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.forex_rates\nUNION ALL SELECT 'macro_indicators' AS dataset, min(timestamp) AS first_event, max(timestamp) AS last_event, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.macro_indicators\nUNION ALL SELECT 'crypto_ohlcv' AS dataset, min(timestamp) AS first_event, max(timestamp) AS last_event, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.crypto_ohlcv\nUNION ALL SELECT 'corporate_actions' AS dataset, min(action_date) AS first_event, max(action_date) AS last_event, dateDiff('day', min(action_date), max(action_date)) AS days FROM analytics.corporate_actions\nUNION ALL SELECT 'company_filings' AS dataset, min(filing_date) AS first_event, max(filing_date) AS last_event, dateDiff('day', min(filing_date), max(filing_date)) AS days FROM analytics.company_filings\nUNION ALL SELECT 'fundamentals' AS dataset, min(end_date) AS first_event, max(end_date) AS last_event, dateDiff('day', min(end_date), max(end_date)) AS days FROM analytics.fundamentals\nUNION ALL SELECT 'insider_transactions' AS dataset, min(transaction_date) AS first_event, max(transaction_date) AS last_event, dateDiff('day', min(transaction_date), max(transaction_date)) AS days FROM analytics.insider_transactions\nUNION ALL SELECT 'options_metrics' AS dataset, min(timestamp) AS first_event, max(timestamp) AS last_event, dateDiff('day', min(timestamp), max(timestamp)) AS days FROM analytics.options_metrics\nUNION ALL SELECT 'institutional_holdings' AS dataset, min(filing_date) AS first_event, max(filing_date) AS last_event, dateDiff('day', min(filing_date), max(filing_date)) AS days FROM analytics.institutional_holdings\nUNION ALL SELECT 'symbol_catalog' AS dataset, min(ingested_at) AS first_event, max(ingested_at) AS last_event, dateDiff('day', min(ingested_at), max(ingested_at)) AS days FROM analytics.symbol_catalog\nUNION ALL SELECT 'pipeline_errors' AS dataset, min(ts) AS first_event, max(ts) AS last_event, dateDiff('day', min(ts), max(ts)) AS days FROM analytics.pipeline_errors"
+        }
+      ]
+    }
+  ]
+}

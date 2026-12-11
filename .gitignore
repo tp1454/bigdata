@@ -8,5 +8,6 @@ AGENTS.md
 .vscode/
 .venv/
 node_modules/
-
+data/
+core.*
 flink-jobs/java/target/

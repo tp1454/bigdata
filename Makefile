@@ -78,6 +78,13 @@ load: ## Synthetic Kafka load (RATE=500 DURATION=60 TOPIC=crypto.trades)
 		--topic $(or $(TOPIC),crypto.trades) \
 		$(if $(SYMBOL),--symbol $(SYMBOL))
 
+ramp: ## Ramp replay of data/ (START=100 STEP=100 MAX=2000 STEP_SECONDS=20)
+	$(COMPOSE) --profile load run --rm rampgen python -m src.ramp_replay \
+		--data $(or $(DATA),/data/stocks_us/1m) \
+		--start $(or $(START),100) --step $(or $(STEP),100) \
+		--max $(or $(MAX),2000) --step-seconds $(or $(STEP_SECONDS),20) \
+		$(if $(SYMBOLS),--symbols $(SYMBOLS)) --out /out/ramp.csv
+
 test-topics: ## Show topics, partitions and message counts
 	@echo "=== Existing Topics ==="
 	@$(COMPOSE) exec -T kafka-1 kafka-topics --bootstrap-server $(KAFKA_BROKERS) --list

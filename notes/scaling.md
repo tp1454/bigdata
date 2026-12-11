@@ -42,12 +42,12 @@ Next slices on this branch (stack-independent):
   groups and `make job-reset` cancels all four. The first run starts each new
   group at the earliest retained offset, so expect a replay; ClickHouse
   dedupes keyed rows, but `pipeline_errors` can gain duplicates.
-- [ ] Native ClickHouse sink (deferred). The Table API `jdbc` sink cannot
-  target ClickHouse: `flink-connector-jdbc 3.1.2-1.18` ships dialects only for
+- [x] ClickHouse sink batching. The Table API `jdbc` sink cannot target
+  ClickHouse: `flink-connector-jdbc 3.1.2-1.18` ships dialects only for
   Derby/MySQL/Oracle/Postgres/SQLServer, and `clickhouse-jdbc` provides no
-  `JdbcDialectFactory`. The pipeline keeps the Python `clickhouse_connect`
-  sink; server-side `async_insert` batches writes and the high-rate topic
-  batches at the producer, which is ample for this stack's ~25 rows/s.
+  `JdbcDialectFactory`. The pipeline uses the Java DataStream `ClickHouseSink`,
+  which buffers rows and writes one JDBC batch per table (2,000/1 s in code;
+  10,000/2 s in compose); the high-rate topic also batches at the producer.
 
   Future option if measured load needs it (Kafka consumer lag, sink
   backpressure/CPU, or ClickHouse part/merge pressure): add
