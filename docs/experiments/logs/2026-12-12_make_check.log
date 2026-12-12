@@ -1,0 +1,33 @@
+# make check — 2026-12-12T08:58:13Z — commit b69e15e
+.venv/bin/ruff check producers flink-jobs tests
+All checks passed!
+.venv/bin/pytest
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/TP/bigdata/kafka-flink-clickhouse-grafana
+configfile: pytest.ini
+testpaths: tests/unit
+collected 34 items
+
+tests/unit/test_actions.py ..                                            [  5%]
+tests/unit/test_flink_config.py ......                                   [ 23%]
+tests/unit/test_loadgen_data.py ...                                      [ 32%]
+tests/unit/test_no_key_sources.py ....                                   [ 44%]
+tests/unit/test_numbers.py .                                             [ 47%]
+tests/unit/test_replay_data.py ..                                        [ 52%]
+tests/unit/test_sec_client.py ....                                       [ 64%]
+tests/unit/test_sharding.py ....                                         [ 76%]
+tests/unit/test_trade_batch.py ..                                        [ 82%]
+tests/unit/test_treasury_yield.py ..                                     [ 88%]
+tests/unit/test_yahoo_bars.py ....                                       [100%]
+
+============================== 34 passed in 0.08s ==============================
+bun test v1.4.5 (a7733435c)
+
+ 27 pass
+ 0 fail
+ 82 expect() calls
+Ran 27 tests across 5 files. [192.00ms]
+$ tsc --noEmit
+skip: java tests (mvn not installed)
+ok: compose config

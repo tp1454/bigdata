@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-12T09:52:48.841721+00:00",
+  "git_commit": "b69e15e40bd518ad52eea311801b2d850af8ffcf",
+  "git_branch": "master",
+  "hostname": "archlinux",
+  "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+  "cpu_count": 16,
+  "memory_total_gib": 30.8,
+  "docker_version": "29.10.1",
+  "flink_jobs": [
+    {
+      "name": "Kafka_to_ClickHouse_equities",
+      "state": "RUNNING",
+      "tasks": 18
+    },
+    {
+      "name": "Kafka_to_ClickHouse_macro",
+      "state": "RUNNING",
+      "tasks": 18
+    },
+    {
+      "name": "Kafka_to_ClickHouse_crypto",
+      "state": "RUNNING",
+      "tasks": 24
+    },
+    {
+      "name": "Kafka_to_ClickHouse_fundamentals",
+      "state": "RUNNING",
+      "tasks": 42
+    }
+  ],
+  "clickhouse_cluster": [
+    {
+      "cluster": "analytics_cluster",
+      "shard_num": 1,
+      "replica_num": 1,
+      "host_name": "clickhouse"
+    },
+    {
+      "cluster": "analytics_cluster",
+      "shard_num": 1,
+      "replica_num": 2,
+      "host_name": "clickhouse-2"
+    },
+    {
+      "cluster": "analytics_cluster",
+      "shard_num": 2,
+      "replica_num": 1,
+      "host_name": "clickhouse-3"
+    },
+    {
+      "cluster": "analytics_cluster",
+      "shard_num": 2,
+      "replica_num": 2,
+      "host_name": "clickhouse-4"
+    }
+  ],
+  "config": {
+    "FLINK_PARALLELISM": "6",
+    "TASKMANAGER_SLOTS": "24",
+    "TOPIC_PARTITIONS": "6",
+    "CLICKHOUSE_BATCH_SIZE": "10000",
+    "CLICKHOUSE_FLUSH_MS": "2000",
+    "CHECKPOINT_INTERVAL_MS": "60000 (compose default)",
+    "CHECKPOINT_TIMEOUT_MS": "1800000"
+  },
+  "dataset": "loadgen crypto.trades (200 trades/message); ramp replay equities.prices (synthetic OHLCV)"
+}

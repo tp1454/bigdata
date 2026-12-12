@@ -1,0 +1,90 @@
+[
+  {
+    "query": "single_symbol",
+    "runs": 5,
+    "cold_wall_ms": 21.4,
+    "warm_p50_wall_ms": 19.7,
+    "warm_p50_server_ms": 17.0,
+    "warm_rows_read": 49152,
+    "warm_bytes_read": 481376,
+    "max_mem_mib": 7.8,
+    "error": ""
+  },
+  {
+    "query": "time_range",
+    "runs": 5,
+    "cold_wall_ms": 32.2,
+    "warm_p50_wall_ms": 18.3,
+    "warm_p50_server_ms": 15.0,
+    "warm_rows_read": 278105,
+    "warm_bytes_read": 4360288,
+    "max_mem_mib": 4.5,
+    "error": ""
+  },
+  {
+    "query": "minute_avg",
+    "runs": 5,
+    "cold_wall_ms": 36.6,
+    "warm_p50_wall_ms": 17.9,
+    "warm_p50_server_ms": 14.0,
+    "warm_rows_read": 24576,
+    "warm_bytes_read": 286720,
+    "max_mem_mib": 4.3,
+    "error": ""
+  },
+  {
+    "query": "multi_symbol",
+    "runs": 5,
+    "cold_wall_ms": 26.2,
+    "warm_p50_wall_ms": 25.8,
+    "warm_p50_server_ms": 21.5,
+    "warm_rows_read": 477473,
+    "warm_bytes_read": 8117041,
+    "max_mem_mib": 4.4,
+    "error": ""
+  },
+  {
+    "query": "indicators_snapshot",
+    "runs": 5,
+    "cold_wall_ms": 32.7,
+    "warm_p50_wall_ms": 20.6,
+    "warm_p50_server_ms": 16.5,
+    "warm_rows_read": 400,
+    "warm_bytes_read": 46400,
+    "max_mem_mib": 8.2,
+    "error": ""
+  },
+  {
+    "query": "indicators_view",
+    "runs": 0,
+    "cold_wall_ms": 0,
+    "warm_p50_wall_ms": 0,
+    "warm_p50_server_ms": 0,
+    "warm_rows_read": 0,
+    "warm_bytes_read": 0,
+    "max_mem_mib": 0,
+    "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  {
+    "query": "distributed",
+    "runs": 5,
+    "cold_wall_ms": 26.3,
+    "warm_p50_wall_ms": 19.5,
+    "warm_p50_server_ms": 15.5,
+    "warm_rows_read": 73728,
+    "warm_bytes_read": 106496,
+    "max_mem_mib": 6.4,
+    "error": ""
+  },
+  {
+    "query": "local_shard",
+    "runs": 5,
+    "cold_wall_ms": 9.6,
+    "warm_p50_wall_ms": 12.3,
+    "warm_p50_server_ms": 8.5,
+    "warm_rows_read": 32768,
+    "warm_bytes_read": 49152,
+    "max_mem_mib": 4.2,
+    "error": ""
+  }
+]

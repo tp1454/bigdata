@@ -1,0 +1,74 @@
+# rate=100.0 duration=60.0 2026-12-12 09:26:02.561
+ Container kafka-1 Running 
+ Container zookeeper Running 
+ Container kafka-2 Running 
+ Container kafka-3 Running 
+ Container zookeeper Waiting 
+ Container zookeeper Healthy 
+ Container kafka-2 Waiting 
+ Container kafka-3 Waiting 
+ Container kafka-1 Waiting 
+ Container kafka-1 Healthy 
+ Container kafka-3 Healthy 
+ Container kafka-2 Healthy 
+ Container kafka-init Starting 
+ Container kafka-init Started 
+ Image producers:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 593B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 631B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#3 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.42kB done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#6 DONE 0.0s
+
+#7 [2/6] RUN for i in 1 2 3 4 5; do       apt-get update && break || {         echo "apt-get update failed (attempt $i), retrying in 5s...";         sleep 5;       };     done &&     apt-get install -y --no-install-recommends         gcc librdkafka-dev ca-certificates &&     rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/6] WORKDIR /app
+#8 CACHED
+
+#9 [4/6] COPY requirements.txt .
+#9 CACHED
+
+#10 [5/6] RUN pip install --no-cache-dir -r requirements.txt
+#10 CACHED
+
+#11 [6/6] COPY src ./src
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:2a1dc10e76f0959b6891a0396ff92576a426bfacdefc6fe3244e7f121c100d70 done
+#12 exporting config sha256:40ffcc05b5b7cd617e0cb2bf70cdf801e8a62aeaa4475f94897b0a725c8934dd done
+#12 exporting attestation manifest sha256:a9f1950be70249648d196f9d9f34058c0d373e3aedd12f015b3a93b12368b5e5
+#12 exporting attestation manifest sha256:a9f1950be70249648d196f9d9f34058c0d373e3aedd12f015b3a93b12368b5e5 0.0s done
+#12 exporting manifest list sha256:b486da78335cb70c2d7355b4da4b8ee1a8390aa8537fe3d73c59b7eee808e931 0.0s done
+#12 naming to docker.io/library/producers:local done
+#12 unpacking to docker.io/library/producers:local 0.0s done
+#12 DONE 0.1s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image producers:local Built 
+ Container kafka-init Waiting 
+ Container kafka-init Exited 
+ Container kafka-flink-clickhouse-grafana-loadgen-run-631891ee8a12 Creating 
+ Container kafka-flink-clickhouse-grafana-loadgen-run-631891ee8a12 Created 
+sent 6000 records in 60.0s (100.0 records/s)
+

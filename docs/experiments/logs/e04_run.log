@@ -1,0 +1,81 @@
+wrote 30 files x 80000 rows to /home/TP/bigdata/kafka-flink-clickhouse-grafana/data/stocks_us/1m
+ Container kafka-2 Running 
+ Container kafka-1 Running 
+ Container zookeeper Running 
+ Container kafka-3 Running 
+ Container zookeeper Waiting 
+ Container zookeeper Healthy 
+ Container kafka-2 Waiting 
+ Container kafka-1 Waiting 
+ Container kafka-3 Waiting 
+ Container kafka-3 Healthy 
+ Container kafka-1 Healthy 
+ Container kafka-2 Healthy 
+ Container kafka-init Starting 
+ Container kafka-init Started 
+ Image producers:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 593B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 631B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.42kB done
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#6 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#6 DONE 0.0s
+
+#7 [2/6] RUN for i in 1 2 3 4 5; do       apt-get update && break || {         echo "apt-get update failed (attempt $i), retrying in 5s...";         sleep 5;       };     done &&     apt-get install -y --no-install-recommends         gcc librdkafka-dev ca-certificates &&     rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [4/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [3/6] WORKDIR /app
+#9 CACHED
+
+#10 [5/6] RUN pip install --no-cache-dir -r requirements.txt
+#10 CACHED
+
+#11 [6/6] COPY src ./src
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:b7f7e97bfbb89109d84af57906f001300ea5040db1429050b5c9308cb02b3eff 0.0s done
+#12 exporting config sha256:ae86d625705601ab351e8e5ab28ad7739f282a8857c0c2c59f28d4a54bb53fcf 0.0s done
+#12 exporting attestation manifest sha256:142e3791b1ed7e06a9bd6578bfcf3ebaffddd1b48425ecf14ea9275d967105ae 0.0s done
+#12 exporting manifest list sha256:4351d5b03003daee46d0a6f23d423c7f36ddcf5fac5c8af981ebac8191baf2c4 0.0s done
+#12 naming to docker.io/library/producers:local done
+#12 unpacking to docker.io/library/producers:local 0.0s done
+#12 DONE 0.1s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image producers:local Built 
+ Container kafka-init Waiting 
+ Container kafka-init Exited 
+ Container kafka-flink-clickhouse-grafana-rampgen-run-741189985a36 Creating 
+ Container kafka-flink-clickhouse-grafana-rampgen-run-741189985a36 Created 
+rate=   3000 published= 2999.8 stored= 2999.7 ratio=1.000 lag=60000.0 dropped=0
+rate=   6000 published= 5999.7 stored= 5998.6 ratio=1.000 lag=107514.0 dropped=0
+rate=   9000 published= 8999.5 stored= 8999.5 ratio=1.000 lag=287514.0 dropped=0
+{
+  "max_sustainable_rate": 6000.0,
+  "saturation_rate": 9000.0,
+  "reason": "backlog",
+  "csv": "/out/e04_ramp.csv"
+}
+copied /home/TP/bigdata/kafka-flink-clickhouse-grafana/docs/data/e04_ramp.csv -> /home/TP/bigdata/kafka-flink-clickhouse-grafana/docs/experiments/data/e04_ramp.csv

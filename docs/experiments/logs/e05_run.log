@@ -1,0 +1,43 @@
+{
+  "since": "2026-12-12 09:25:00.000",
+  "until": "2026-12-12 09:43:54.688",
+  "tables": [
+    {
+      "scope": "crypto_trades",
+      "insert_count": 183,
+      "rows": 871797,
+      "rows_per_insert": 4763.9,
+      "avg_ms": 14.8,
+      "p95_ms": 30.0,
+      "max_ms": 95.0,
+      "avg_mem_mib": 4.4,
+      "max_mem_mib": 5.0,
+      "cluster_errors": 76
+    },
+    {
+      "scope": "equities_prices",
+      "insert_count": 271,
+      "rows": 3119980,
+      "rows_per_insert": 11512.8,
+      "avg_ms": 16.0,
+      "p95_ms": 32.0,
+      "max_ms": 478.0,
+      "avg_mem_mib": 3.8,
+      "max_mem_mib": 23.0,
+      "cluster_errors": 76
+    },
+    {
+      "scope": "total",
+      "insert_count": 454,
+      "rows": 3991777,
+      "rows_per_insert": 8792.5,
+      "avg_ms": 15.5,
+      "p95_ms": 32.0,
+      "max_ms": 478.0,
+      "avg_mem_mib": 4.4,
+      "max_mem_mib": 23.0,
+      "cluster_errors": 76
+    }
+  ],
+  "cluster_errors": 76
+}

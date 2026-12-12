@@ -1,0 +1,10 @@
+# make smoke — 2026-12-12T08:58:40Z
+./scripts/smoke.sh
+ok: kafka
+ok: clickhouse
+ok: 4 flink jobs RUNNING
+ok: equities.prices, crypto.trades, crypto.ohlcv, crypto.market, forex.rates, macro.indicators, fundamentals.filings, fundamentals.actions, fundamentals.statements, fundamentals.insider, options.metrics, institutional.holdings, reference.symbols
+ok: clickhouse cluster (4 hosts)
+waiting 30s for new rows...
+FAIL: no new rows in 30s (all tables)
+make: *** [Makefile:136: smoke] Error 1

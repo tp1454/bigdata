@@ -1,0 +1,3186 @@
+% Converted from "Untitled 42.md". Compile with XeLaTeX (fontspec + polyglossia).
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  12pt,
+  oneside]{report}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Noto Serif}
+  \setsansfont[]{Noto Sans}
+  \setmonofont[]{Noto Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdflang={vi},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+\chapter{CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ
+TÀI}\label{chux1b0ux1a1ng-1.-tux1ed5ng-quan-vux1ec1-ux111ux1ec1-tuxe0i}
+
+Chương 1 trình bày bối cảnh hình thành đề tài, lý do lựa chọn, mục tiêu
+nghiên cứu, phạm vi thực hiện và phương pháp tiếp cận. Nội dung được xây
+dựng theo định hướng \textbf{Big Data Engineering}, tập trung vào quá
+trình thu thập, truyền tải, xử lý, lưu trữ và trực quan hóa dữ liệu lớn.
+Đề tài được triển khai với kiến trúc sử dụng là Python Producers, Apache
+Kafka, Apache Flink, ClickHouse và Grafana.
+
+\section{1.1. Đặt vấn đề}\label{ux111ux1eb7t-vux1ea5n-ux111ux1ec1}
+
+\subsection{1.1.1. Bối cảnh}\label{bux1ed1i-cux1ea3nh}
+
+Trong những năm gần đây, sự phát triển của Internet, các nền tảng giao
+dịch trực tuyến, hệ thống tài chính và các dịch vụ số đã tạo ra lượng dữ
+liệu ngày càng lớn. Dữ liệu được sinh ra liên tục từ nhiều nguồn khác
+nhau, bao gồm hệ thống giao dịch, nền tảng thương mại điện tử, mạng xã
+hội, thiết bị IoT và các dịch vụ cung cấp dữ liệu trực tuyến. Đặc điểm
+của nguồn dữ liệu hiện đại không chỉ nằm ở quy mô lớn mà còn thể hiện ở
+tốc độ phát sinh nhanh, sự đa dạng về định dạng và yêu cầu xử lý ngày
+càng phức tạp. Các phương pháp lưu trữ và xử lý dữ liệu truyền thống có
+thể gặp hạn chế khi phải tiếp nhận liên tục một lượng lớn dữ liệu từ
+nhiều nguồn, đồng thời đảm bảo khả năng mở rộng và tính ổn định của hệ
+thống. Trong bối cảnh đó, Big Data Engineering trở thành một lĩnh vực
+quan trọng, tập trung vào việc xây dựng hạ tầng và quy trình kỹ thuật để
+thu thập, truyền tải, xử lý, lưu trữ và cung cấp dữ liệu cho các hoạt
+động phân tích. Thay vì chỉ tập trung vào thuật toán khai phá dữ liệu
+hoặc xây dựng mô hình học máy, Big Data Engineering chú trọng đến toàn
+bộ vòng đời dữ liệu, từ khi dữ liệu được tạo ra cho đến khi được lưu trữ
+và khai thác.
+
+Một hệ thống Big Data hoàn chỉnh thường cần giải quyết các vấn đề sau:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Data Ingestion:} Thu thập dữ liệu từ nhiều nguồn khác nhau.
+\item
+  \textbf{Data Integration:} Tích hợp dữ liệu có cấu trúc và định dạng
+  khác nhau.
+\item
+  \textbf{Distributed Messaging:} Truyền tải và phân phối dữ liệu giữa
+  các thành phần.
+\item
+  \textbf{Data Processing:} Xử lý và biến đổi dữ liệu theo yêu cầu
+  nghiệp vụ.
+\item
+  \textbf{Data Storage:} Lưu trữ dữ liệu với khả năng mở rộng và truy
+  vấn hiệu quả.
+\item
+  \textbf{Data Visualization:} Trình bày kết quả và hỗ trợ giám sát hệ
+  thống.
+\end{itemize}
+
+Do đó, việc nghiên cứu và xây dựng một hệ thống xử lý dữ liệu phân tán
+là một hướng tiếp cận phù hợp để tìm hiểu các nguyên lý và công nghệ cốt
+lõi của Big Data Engineering. \#\#\# 1.1.2. Bài toán đặt ra
+
+Trong lĩnh vực tài chính, dữ liệu thị trường được tạo ra từ nhiều nguồn
+như sàn giao dịch, nhà cung cấp dữ liệu kinh tế, tổ chức tài chính và
+các hệ thống công bố thông tin. Các loại dữ liệu này có những đặc điểm
+khác nhau:
+
+\begin{itemize}
+\tightlist
+\item
+  Dữ liệu giá và khối lượng giao dịch được cập nhật theo thời gian.
+\item
+  Dữ liệu tiền mã hóa có thể được phát sinh liên tục trong suốt ngày.
+\item
+  Dữ liệu ngoại hối phản ánh sự biến động của tỷ giá giữa các đồng tiền.
+\item
+  Dữ liệu kinh tế vĩ mô thường được công bố theo những chu kỳ nhất định.
+\item
+  Dữ liệu báo cáo tài chính có cấu trúc và tần suất cập nhật khác với dữ
+  liệu thị trường.
+\end{itemize}
+
+Việc thu thập các loại dữ liệu này từ nhiều nguồn độc lập đặt ra một số
+thách thức về mặt kỹ thuật.
+
+\textbf{Thứ nhất, sự khác biệt về nguồn và định dạng dữ liệu}: Mỗi nhà
+cung cấp có thể sử dụng API, cấu trúc dữ liệu, tên trường và định dạng
+thời gian khác nhau. Vì vậy, hệ thống cần có khả năng tiếp nhận và chuẩn
+hóa dữ liệu trước khi đưa vào các bước xử lý tiếp theo.
+
+\textbf{Thứ hai, khả năng tiếp nhận dữ liệu liên tục}: Một số nguồn dữ
+liệu có tần suất cập nhật cao. Nếu việc thu thập và xử lý được thực hiện
+theo một quy trình đồng bộ, sự chậm trễ tại một thành phần có thể ảnh
+hưởng đến toàn bộ hệ thống.
+
+\textbf{Thứ ba, khả năng mở rộng và phân phối xử lý}: Khi số lượng nguồn
+dữ liệu và khối lượng bản ghi tăng lên, một tiến trình xử lý đơn lẻ có
+thể không đáp ứng được yêu cầu về tài nguyên và hiệu năng. Hệ thống cần
+có khả năng phân phối công việc trên nhiều thành phần xử lý.
+
+\textbf{Thứ tư, đảm bảo tính toàn vẹn của dữ liệu.}: Dữ liệu thu thập có
+thể chứa giá trị thiếu, bản ghi sai định dạng, dữ liệu trùng lặp hoặc
+các giá trị không hợp lệ. Nếu không được kiểm tra và xử lý, những vấn đề
+này có thể ảnh hưởng đến kết quả phân tích.
+
+\textbf{Thứ năm, lưu trữ và khai thác dữ liệu hiệu quả.}
+
+Dữ liệu lịch sử cần được tổ chức theo cách phù hợp để hỗ trợ truy vấn
+tổng hợp, phân tích theo thời gian và trực quan hóa. Việc lựa chọn hệ
+quản trị cơ sở dữ liệu và mô hình lưu trữ có ảnh hưởng trực tiếp đến
+hiệu quả khai thác dữ liệu. Từ những vấn đề trên, bài toán của đề tài là
+xây dựng một hệ thống Big Data có khả năng thu thập dữ liệu tài chính từ
+nhiều nguồn, truyền tải thông qua hệ thống thông điệp phân tán, xử lý dữ
+liệu bằng công nghệ Stream Processing, lưu trữ trên hệ quản trị cơ sở dữ
+liệu phân tích và cung cấp kết quả thông qua giao diện trực quan hóa.
+
+\subsection{1.1.3. Lý do lựa chọn đề
+tài}\label{luxfd-do-lux1ef1a-chux1ecdn-ux111ux1ec1-tuxe0i}
+
+Từ những vấn đề nêu trên, đề tài được lựa chọn nhằm nghiên cứu và vận
+dụng các công nghệ Big Data vào việc xây dựng một hệ thống xử lý dữ liệu
+tài chính có kiến trúc phân tán. Việc lựa chọn lĩnh vực dữ liệu tài
+chính xuất phát từ những đặc điểm phù hợp với bài toán Big Data:
+
+\begin{itemize}
+\tightlist
+\item
+  Dữ liệu được thu thập từ nhiều nhà cung cấp độc lập.
+\item
+  Dữ liệu có nhiều loại khác nhau, bao gồm dữ liệu giá, giao dịch, tỷ
+  giá, chỉ số kinh tế và báo cáo tài chính.
+\item
+  Một số nguồn phát sinh dữ liệu liên tục, phù hợp để nghiên cứu Stream
+  Processing.
+\item
+  Dữ liệu lịch sử có thể được lưu trữ và khai thác thông qua các hệ
+  thống OLAP.
+\item
+  Kết quả xử lý có thể được trực quan hóa để đánh giá khả năng hoạt động
+  của hệ thống.
+\end{itemize}
+
+Các công nghệ chính được sử dụng bao gồm:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1628}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8372}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Công nghệ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lý do lựa chọn
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Python & Xây dựng các chương trình thu thập dữ liệu từ nhiều nguồn \\
+Apache Kafka & Hỗ trợ truyền tải và phân phối dữ liệu thông qua hệ thống
+message broker \\
+Apache Flink & Thực hiện xử lý và biến đổi dữ liệu luồng \\
+ClickHouse & Lưu trữ dữ liệu dạng cột và hỗ trợ truy vấn phân tích \\
+Grafana & Trực quan hóa dữ liệu và giám sát Pipeline \\
+Docker Compose & Triển khai và quản lý các dịch vụ trong môi trường
+container \\
+\end{longtable}
+}
+
+Thông qua đề tài, người thực hiện có thể tiếp cận một quy trình Big Data
+Engineering tương đối hoàn chỉnh, đồng thời nghiên cứu những vấn đề thực
+tế như phân phối dữ liệu, xử lý lỗi, dữ liệu trùng lặp, cơ chế ghi dữ
+liệu và khả năng phục hồi của hệ thống.
+
+\section{1.2. Mục tiêu của đề
+tài}\label{mux1ee5c-tiuxeau-cux1ee7a-ux111ux1ec1-tuxe0i}
+
+\subsection{1.2.1. Mục tiêu tổng
+quát}\label{mux1ee5c-tiuxeau-tux1ed5ng-quuxe1t}
+
+Mục tiêu tổng quát của đề tài là nghiên cứu, phân tích và triển khai một
+hệ thống Big Data phục vụ thu thập, truyền tải, xử lý, lưu trữ và trực
+quan hóa dữ liệu thị trường tài chính từ nhiều nguồn khác nhau. Hệ thống
+hướng đến việc ứng dụng các công nghệ xử lý dữ liệu phân tán và xử lý dữ
+liệu luồng để xây dựng một Data Pipeline có khả năng tiếp nhận dữ liệu
+liên tục, chuẩn hóa dữ liệu đầu vào, lưu trữ tập trung và hỗ trợ khai
+thác thông tin phục vụ phân tích. Thông qua quá trình triển khai, đề tài
+tập trung làm rõ vai trò của từng công nghệ, cách thức các thành phần
+phối hợp với nhau và những vấn đề kỹ thuật phát sinh trong quá trình vận
+hành một hệ thống Big Data.
+
+\subsection{1.2.2. Mục tiêu cụ
+thể}\label{mux1ee5c-tiuxeau-cux1ee5-thux1ec3}
+
+Để đạt được mục tiêu tổng quát, đề tài xác định các mục tiêu cụ thể như
+sau:
+
+\textbf{Mục tiêu 1: Nghiên cứu cơ sở lý thuyết về Big Data Engineering.}
+
+\begin{itemize}
+\tightlist
+\item
+  Tìm hiểu khái niệm và đặc trưng của Big Data.
+\item
+  Nghiên cứu kiến trúc hệ thống xử lý dữ liệu phân tán.
+\item
+  Phân biệt Batch Processing và Stream Processing.
+\item
+  Tìm hiểu các mô hình Data Pipeline, ETL và ELT.
+\item
+  Nghiên cứu các vấn đề về khả năng mở rộng, tính chịu lỗi và tính nhất
+  quán dữ liệu.
+\end{itemize}
+
+\textbf{Mục tiêu 2: Xây dựng hệ thống thu thập dữ liệu đa nguồn.}
+
+\begin{itemize}
+\tightlist
+\item
+  Tìm hiểu cách kết nối với các nhà cung cấp dữ liệu.
+\item
+  Xây dựng các chương trình thu thập dữ liệu bằng Python.
+\item
+  Tổ chức dữ liệu theo từng nhóm nghiệp vụ.
+\item
+  Chuyển dữ liệu thành các thông điệp có cấu trúc.
+\item
+  Gửi dữ liệu vào hệ thống Kafka.
+\end{itemize}
+
+\textbf{Mục tiêu 3: Xây dựng tầng truyền tải dữ liệu phân tán.}
+
+\begin{itemize}
+\tightlist
+\item
+  Triển khai Apache Kafka bằng Docker.
+\item
+  Tổ chức dữ liệu thành các Topic.
+\item
+  Cấu hình Partition và Replication.
+\item
+  Nghiên cứu cơ chế lưu giữ dữ liệu.
+\item
+  Tìm hiểu khả năng phân phối và tiếp nhận dữ liệu của Kafka.
+\end{itemize}
+
+\textbf{Mục tiêu 4: Xây dựng tầng xử lý dữ liệu.}
+
+\begin{itemize}
+\tightlist
+\item
+  Triển khai Apache Flink thông qua PyFlink.
+\item
+  Kết nối Flink với Kafka.
+\item
+  Thực hiện Parsing và Validation.
+\item
+  Chuyển đổi dữ liệu về cấu trúc phù hợp.
+\item
+  Xử lý các bản ghi không hợp lệ.
+\item
+  Tổ chức quá trình ghi dữ liệu vào ClickHouse.
+\end{itemize}
+
+\textbf{Mục tiêu 5: Xây dựng tầng lưu trữ và phân tích.}
+
+\begin{itemize}
+\tightlist
+\item
+  Thiết kế cơ sở dữ liệu ClickHouse.
+\item
+  Lựa chọn Storage Engine phù hợp.
+\item
+  Tổ chức dữ liệu theo các bảng nghiệp vụ.
+\item
+  Xử lý dữ liệu trùng lặp.
+\item
+  Xây dựng các View phục vụ phân tích.
+\item
+  Tìm hiểu và thực hiện các truy vấn tổng hợp dữ liệu.
+\end{itemize}
+
+\textbf{Mục tiêu 6: Xây dựng tầng trực quan hóa và giám sát.}
+
+\begin{itemize}
+\tightlist
+\item
+  Kết nối Grafana với ClickHouse.
+\item
+  Xây dựng Dashboard phân tích dữ liệu thị trường.
+\item
+  Xây dựng Dashboard theo dõi trạng thái Pipeline.
+\item
+  Trực quan hóa các chỉ số và dữ liệu theo thời gian.
+\end{itemize}
+
+\textbf{Mục tiêu 7: Đánh giá hệ thống.}
+
+\begin{itemize}
+\tightlist
+\item
+  Kiểm tra khả năng hoạt động của toàn bộ Pipeline.
+\item
+  Kiểm tra tính liên tục của quá trình truyền tải và xử lý.
+\item
+  Đánh giá khả năng xử lý dữ liệu lỗi.
+\item
+  Kiểm tra cơ chế Replay và Deduplication.
+\item
+  Phân tích các hạn chế trong kiến trúc hiện tại.
+\item
+  Đề xuất những hướng cải tiến phù hợp.
+\end{itemize}
+
+\subsection{1.2.3. Các câu hỏi nghiên
+cứu}\label{cuxe1c-cuxe2u-hux1ecfi-nghiuxean-cux1ee9u}
+
+Để định hướng quá trình nghiên cứu và đánh giá kết quả, đề tài tập trung
+giải quyết các câu hỏi sau:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.07}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.93}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mã
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Câu hỏi nghiên cứu
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RQ1 & Làm thế nào để thu thập và tích hợp dữ liệu tài chính từ nhiều
+nguồn có cấu trúc khác nhau? \\
+RQ2 & Apache Kafka hỗ trợ truyền tải và phân phối dữ liệu như thế nào
+trong kiến trúc Big Data? \\
+RQ3 & Apache Flink thực hiện việc tiếp nhận, kiểm tra và biến đổi dữ
+liệu luồng như thế nào? \\
+RQ4 & Làm thế nào để đảm bảo dữ liệu không bị mất khi xảy ra lỗi trong
+quá trình xử lý và ghi dữ liệu? \\
+RQ5 & ClickHouse tổ chức và lưu trữ dữ liệu như thế nào để hỗ trợ các
+truy vấn phân tích? \\
+RQ6 & Làm thế nào để theo dõi trạng thái và đánh giá hoạt động của một
+Data Pipeline? \\
+RQ7 & Những hạn chế nào còn tồn tại trong kiến trúc và cần được cải tiến
+để hướng đến môi trường triển khai thực tế? \\
+\end{longtable}
+}
+
+Các câu hỏi trên không chỉ tập trung vào việc triển khai công nghệ mà
+còn hướng đến việc hiểu rõ cơ chế vận hành và đánh giá tính phù hợp của
+từng thành phần trong hệ thống.
+
+\section{1.3. Đối tượng và phạm vi nghiên
+cứu}\label{ux111ux1ed1i-tux1b0ux1ee3ng-vuxe0-phux1ea1m-vi-nghiuxean-cux1ee9u}
+
+\subsection{1.3.1. Đối tượng nghiên
+cứu}\label{ux111ux1ed1i-tux1b0ux1ee3ng-nghiuxean-cux1ee9u}
+
+Đối tượng nghiên cứu của đề tài là hệ thống xử lý dữ liệu lớn theo kiến
+trúc Data Pipeline, trong đó tập trung vào các công nghệ và kỹ thuật
+thuộc lĩnh vực Big Data Engineering. Các đối tượng cụ thể bao gồm:
+
+\textbf{a. Dữ liệu tài chính đa nguồn}: Nghiên cứu các loại dữ liệu được
+thu thập từ những nhà cung cấp khác nhau, bao gồm dữ liệu thị trường
+chứng khoán, tiền mã hóa, ngoại hối, kinh tế vĩ mô và thông tin tài
+chính doanh nghiệp. \textbf{b. Hệ thống truyền tải dữ liệu}: Nghiên cứu
+Apache Kafka, tập trung vào cơ chế Topic, Partition, Broker,
+Replication, Consumer và các phương thức đảm bảo khả năng truyền tải dữ
+liệu. \textbf{c.~Hệ thống xử lý dữ liệu}: Nghiên cứu Apache Flink và
+PyFlink, tập trung vào DataStream Processing, Parsing, Transformation,
+Validation, Error Handling và cơ chế ghi dữ liệu. \textbf{d.~Hệ thống
+lưu trữ dữ liệu}: Nghiên cứu ClickHouse, tập trung vào Column-oriented
+Storage, MergeTree, ReplacingMergeTree, Data Part, SQL View và các kỹ
+thuật tối ưu truy vấn phân tích. \textbf{e. Hệ thống trực quan hóa}:
+Nghiên cứu Grafana trong việc kết nối với cơ sở dữ liệu, xây dựng
+Dashboard và theo dõi hoạt động của Data Pipeline.
+
+\subsection{1.3.2. Phạm vi dữ
+liệu}\label{phux1ea1m-vi-dux1eef-liux1ec7u}
+
+Đề tài tập trung vào dữ liệu tài chính và kinh tế được thu thập từ các
+nguồn trực tuyến. Các nguồn dữ liệu được sử dụng gồm:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1735}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2041}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6224}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nguồn dữ liệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Loại dữ liệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nội dung
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Yahoo Finance & Chứng khoán & Giá cổ phiếu, chỉ số, hàng hóa và dữ liệu
+cơ bản doanh nghiệp \\
+Binance & Tiền mã hóa & Giao dịch, dữ liệu giá và OHLCV \\
+CoinGecko & Tiền mã hóa & Dữ liệu thị trường và thông tin tài sản \\
+Frankfurter (ECB) & Ngoại hối & Tỷ giá giữa các đồng tiền \\
+BLS & Kinh tế vĩ mô & Các chuỗi chỉ số kinh tế \\
+US Treasury & Tài chính vĩ mô & Dữ liệu lợi suất trái phiếu \\
+SEC EDGAR & Báo cáo doanh nghiệp & Hồ sơ và báo cáo công bố của doanh
+nghiệp \\
+\end{longtable}
+}
+
+Phạm vi dữ liệu được chia thành các nhóm nghiệp vụ chính: 1. Dữ liệu giá
+chứng khoán và chỉ số thị trường.\\
+2. Dữ liệu giao dịch tiền mã hóa. 3. Dữ liệu OHLCV. 4. Dữ liệu thị
+trường tiền mã hóa. 5. Dữ liệu tỷ giá ngoại hối. 6. Dữ liệu chỉ số kinh
+tế vĩ mô. 7. Dữ liệu báo cáo tài chính và hồ sơ doanh nghiệp. 8. Dữ liệu
+sự kiện doanh nghiệp. 9. Dữ liệu giao dịch nội bộ của doanh nghiệp.
+
+Việc lựa chọn nhiều nhóm dữ liệu giúp hệ thống thể hiện khả năng tiếp
+nhận và xử lý các nguồn dữ liệu có đặc điểm khác nhau.
+
+\subsection{1.3.3. Phạm vi công
+nghệ}\label{phux1ea1m-vi-cuxf4ng-nghux1ec7}
+
+Đề tài tập trung nghiên cứu và triển khai các thành phần công nghệ sau:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1954}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2529}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5517}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tầng hệ thống
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Công nghệ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phạm vi nghiên cứu
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Data Ingestion & Python & Thu thập dữ liệu và gửi thông điệp \\
+Message Broker & Apache Kafka & Phân phối dữ liệu, Topic, Partition,
+Replication \\
+Stream Processing & Apache Flink / PyFlink & Parsing, Transformation,
+Validation \\
+Data Storage & ClickHouse & Lưu trữ dạng cột và truy vấn OLAP \\
+Visualization & Grafana & Dashboard và giám sát \\
+Infrastructure & Docker Compose & Triển khai và quản lý dịch vụ \\
+\end{longtable}
+}
+
+Phạm vi nghiên cứu tập trung vào quá trình phối hợp giữa các thành phần,
+thay vì nghiên cứu sâu thuật toán nội bộ của từng nền tảng.
+
+\subsection{1.3.4. Phạm vi triển
+khai}\label{phux1ea1m-vi-triux1ec3n-khai}
+
+Hệ thống được triển khai trong môi trường Docker Compose, hướng đến mục
+đích học tập, nghiên cứu và thử nghiệm cục bộ. Theo cấu hình được mô tả
+trong repository, hệ thống có các thông số chính:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Thành phần & Cấu hình được mô tả \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Data Producers & 13 tiến trình thu thập dữ liệu \\
+Kafka Broker & 3 Broker \\
+Kafka Topic & 10 Topic \\
+Partition & 3 Partition cho mỗi Topic \\
+Kafka Replication & RF3 \\
+Flink & PyFlink Job \\
+Storage & Một ClickHouse Instance \\
+Visualization & 2 Grafana Dashboard \\
+\end{longtable}
+}
+
+\section{1.4. Phương pháp nghiên
+cứu}\label{phux1b0ux1a1ng-phuxe1p-nghiuxean-cux1ee9u}
+
+\subsection{1.4.1. Phương pháp nghiên cứu tài
+liệu}\label{phux1b0ux1a1ng-phuxe1p-nghiuxean-cux1ee9u-tuxe0i-liux1ec7u}
+
+Đề tài tiến hành thu thập và nghiên cứu các tài liệu học thuật, tài liệu
+kỹ thuật và tài liệu chính thức liên quan đến Big Data Engineering. Các
+nguồn tài liệu bao gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Các bài báo khoa học về kiến trúc Big Data và hệ thống xử lý phân tán.
+\item
+  Tài liệu chính thức của Apache Kafka.
+\item
+  Tài liệu chính thức của Apache Flink.
+\item
+  Tài liệu chính thức của ClickHouse.
+\item
+  Tài liệu chính thức của Grafana.
+\end{itemize}
+
+Phương pháp này được sử dụng để xây dựng cơ sở lý thuyết, tìm hiểu
+nguyên lý hoạt động của các công nghệ và làm căn cứ giải thích những
+quyết định thiết kế hệ thống.
+
+\subsection{1.4.2. Phương pháp thực
+nghiệm}\label{phux1b0ux1a1ng-phuxe1p-thux1ef1c-nghiux1ec7m}
+
+Phương pháp thực nghiệm được sử dụng để kiểm tra khả năng hoạt động của
+các thành phần và toàn bộ Data Pipeline.
+
+Các bước thực hiện bao gồm:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Chuẩn bị môi trường Docker và các biến cấu hình.
+\item
+  Khởi chạy các dịch vụ trong hệ thống.
+\item
+  Khởi tạo Kafka Topic và ClickHouse Schema.
+\item
+  Khởi chạy các Producer để thu thập dữ liệu.
+\item
+  Kiểm tra quá trình truyền tải thông điệp vào Kafka.
+\item
+  Khởi chạy Flink Job và theo dõi quá trình xử lý.
+\item
+  Kiểm tra dữ liệu được ghi vào ClickHouse.
+\item
+  Thực hiện các truy vấn phân tích.
+\item
+  Kiểm tra kết quả hiển thị trên Grafana.
+\end{enumerate}
+
+Quá trình kiểm thử được thực hiện thông qua các công cụ và lệnh được
+cung cấp trong repository, đặc biệt là \texttt{make\ smoke},
+\texttt{make\ check-data}, \texttt{make\ test} và
+\texttt{make\ test-topics}.
+
+\subsection{1.4.3. Phương pháp đánh
+giá}\label{phux1b0ux1a1ng-phuxe1p-ux111uxe1nh-giuxe1}
+
+Đề tài sử dụng phương pháp đánh giá định tính và định lượng để phân tích
+hoạt động của hệ thống.
+
+\textbf{Đánh giá định tính:}
+
+\begin{itemize}
+\tightlist
+\item
+  Kiểm tra khả năng tích hợp giữa các thành phần.
+\item
+  Đánh giá tính hợp lý của kiến trúc Data Pipeline.
+\item
+  Phân tích khả năng xử lý dữ liệu không hợp lệ.
+\item
+  Đánh giá cơ chế Replay và Deduplication.
+\item
+  Xác định các điểm yếu trong kiến trúc hiện tại.
+\end{itemize}
+
+\textbf{Đánh giá định lượng:}
+
+Các chỉ số sử dụng trong quá trình thực nghiệm bao gồm:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1771}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8229}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Chỉ số
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ý nghĩa
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Throughput & Số lượng bản ghi được xử lý trong một đơn vị thời gian \\
+Latency & Thời gian từ khi dữ liệu được phát sinh đến khi có thể truy
+vấn ở hệ thống đích \\
+Processing Rate & Tốc độ xử lý dữ liệu của Flink \\
+Error Rate & Tỷ lệ bản ghi gặp lỗi \\
+Data Completeness & Mức độ đầy đủ của dữ liệu đầu ra so với dữ liệu đầu
+vào \\
+Storage Size & Dung lượng dữ liệu được lưu trữ \\
+Recovery Time & Thời gian cần thiết để hệ thống hoạt động trở lại sau sự
+cố \\
+\end{longtable}
+}
+
+Các chỉ số trên là tiêu chí đánh giá đề xuất. Giá trị thực nghiệm chỉ
+được đưa vào báo cáo sau khi tiến hành đo đạc và ghi nhận kết quả thực
+tế.
+
+\section{1.5. Bố cục báo cáo}\label{bux1ed1-cux1ee5c-buxe1o-cuxe1o}
+
+Báo cáo được tổ chức thành sáu chương, trình bày từ cơ sở lý thuyết đến
+phân tích, thiết kế, triển khai và đánh giá hệ thống.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Chương
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tên chương
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nội dung chính
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Tổng quan về đề tài & Trình bày bối cảnh, lý do lựa chọn, mục tiêu,
+phạm vi và phương pháp nghiên cứu \\
+2 & Cơ sở lý thuyết & Trình bày kiến thức Big Data Engineering và nguyên
+lý hoạt động của các công nghệ sử dụng \\
+3 & Phân tích và thiết kế hệ thống & Phân tích yêu cầu, thiết kế kiến
+trúc tổng thể, luồng dữ liệu và thiết kế các thành phần \\
+4 & Triển khai hệ thống & Trình bày môi trường triển khai, cấu hình dịch
+vụ, xây dựng Producer, Kafka, Flink và ClickHouse \\
+5 & Thực nghiệm và đánh giá & Trình bày kịch bản kiểm thử, kết quả thực
+nghiệm, đánh giá hiệu năng và các hạn chế \\
+6 & Kết luận và hướng phát triển & Tổng kết kết quả, đánh giá mức độ
+hoàn thành và đề xuất hướng phát triển \\
+\end{longtable}
+}
+
+\subsection{Nội dung cụ thể của từng
+chương}\label{nux1ed9i-dung-cux1ee5-thux1ec3-cux1ee7a-tux1eebng-chux1b0ux1a1ng}
+
+\textbf{Chương 1 -- Tổng quan về đề tài}: Giới thiệu bài toán, bối cảnh
+nghiên cứu và mục tiêu xây dựng hệ thống Big Data. Chương này xác định
+phạm vi thực hiện và phương pháp tiếp cận của đề tài.
+
+\textbf{Chương 2 -- Cơ sở lý thuyết}: Trình bày các kiến thức nền tảng
+về Big Data, kiến trúc xử lý dữ liệu phân tán, Data Pipeline, Stream
+Processing và các công nghệ Apache Kafka, Apache Flink, ClickHouse và
+Grafana.
+
+\textbf{Chương 3 -- Phân tích và thiết kế hệ thống}: Phân tích yêu cầu
+chức năng và phi chức năng, xác định các thành phần trong kiến trúc hệ
+thống, thiết kế luồng dữ liệu, cấu trúc Topic, mô hình lưu trữ và phương
+thức giao tiếp giữa các dịch vụ.
+
+\textbf{Chương 4 -- Triển khai hệ thống}: Trình bày quá trình triển khai
+các thành phần theo kiến trúc đã thiết kế, bao gồm cấu hình môi trường
+Docker Compose, xây dựng chương trình thu thập dữ liệu, cấu hình Kafka,
+phát triển Flink Job, thiết lập ClickHouse và tích hợp Grafana.
+
+\textbf{Chương 5 -- Thực nghiệm và đánh giá}: Trình bày các kịch bản
+kiểm thử, phương pháp thu thập số liệu, kết quả vận hành hệ thống và
+đánh giá các chỉ số hiệu năng. Đồng thời phân tích các vấn đề phát sinh
+trong thực nghiệm và những hạn chế còn tồn tại.
+
+\textbf{Chương 6 -- Kết luận và hướng phát triển}: Tổng kết kết quả
+nghiên cứu và triển khai, đánh giá mức độ hoàn thành mục tiêu, trình bày
+những hạn chế của hệ thống và đề xuất các hướng cải tiến.
+
+\chapter{CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VỀ BIG DATA VÀ CÁC CÔNG NGHỆ XỬ LÝ DỮ
+LIỆU PHÂN
+TÁN}\label{chux1b0ux1a1ng-2.-cux1a1-sux1edf-luxfd-thuyux1ebft-vux1ec1-big-data-vuxe0-cuxe1c-cuxf4ng-nghux1ec7-xux1eed-luxfd-dux1eef-liux1ec7u-phuxe2n-tuxe1n}
+
+\section{2.1. Tổng quan về Big
+Data}\label{tux1ed5ng-quan-vux1ec1-big-data}
+
+\subsection{2.1.1. Khái niệm Big Data}\label{khuxe1i-niux1ec7m-big-data}
+
+Trong bối cảnh chuyển đổi số và sự phát triển của các hệ thống thông tin
+hiện đại, dữ liệu được tạo ra liên tục từ nhiều nguồn khác nhau như ứng
+dụng trực tuyến, thiết bị IoT, hệ thống giao dịch, mạng xã hội và các
+nền tảng cung cấp dịch vụ dữ liệu. Sự gia tăng nhanh chóng về khối
+lượng, tốc độ phát sinh và mức độ đa dạng của dữ liệu đã đặt ra những
+thách thức đáng kể đối với các hệ quản trị cơ sở dữ liệu và phương pháp
+xử lý dữ liệu truyền thống.
+
+\textbf{Big Data (dữ liệu lớn)} là thuật ngữ dùng để mô tả những tập dữ
+liệu có quy mô, tốc độ phát sinh hoặc mức độ phức tạp vượt quá khả năng
+xử lý hiệu quả của các công cụ và phương pháp quản lý dữ liệu truyền
+thống. Big Data không chỉ đề cập đến kích thước dữ liệu mà còn bao hàm
+những yêu cầu về thu thập, truyền tải, lưu trữ, xử lý và phân tích dữ
+liệu trong môi trường phân tán.
+
+Khác với hệ thống xử lý dữ liệu truyền thống thường tập trung vào một cơ
+sở dữ liệu hoặc một máy chủ, kiến trúc Big Data thường sử dụng nhiều
+thành phần phân tán để thực hiện các nhiệm vụ khác nhau. Dữ liệu có thể
+được thu thập từ nhiều nguồn, truyền tải thông qua hệ thống thông điệp,
+xử lý bởi các công cụ tính toán phân tán và lưu trữ trong những hệ quản
+trị được tối ưu cho từng mục đích sử dụng.
+
+Trong phạm vi đề tài, Big Data được tiếp cận theo hướng \textbf{Big Data
+Engineering}, tập trung vào việc thiết kế và triển khai một quy trình xử
+lý dữ liệu hoàn chỉnh. Hệ thống sử dụng dữ liệu thị trường tài chính làm
+đối tượng ứng dụng, trong khi trọng tâm kỹ thuật nằm ở khả năng tích hợp
+dữ liệu đa nguồn, truyền tải dữ liệu phân tán, xử lý dữ liệu luồng, lưu
+trữ phân tích và trực quan hóa kết quả.
+
+\subsection{2.1.2. Đặc trưng của Big Data -- Mô hình
+5V}\label{ux111ux1eb7c-trux1b0ng-cux1ee7a-big-data-muxf4-huxecnh-5v}
+
+Big Data thường được mô tả thông qua mô hình 5V, bao gồm Volume,
+Velocity, Variety, Veracity và Value. Đây là mô hình giúp phân tích
+những đặc điểm cơ bản của dữ liệu lớn cũng như xác định các yêu cầu kỹ
+thuật đối với hệ thống xử lý dữ liệu.
+
+\subsubsection{a. Volume -- Khối lượng dữ
+liệu}\label{a.-volume-khux1ed1i-lux1b0ux1ee3ng-dux1eef-liux1ec7u}
+
+Volume thể hiện tổng lượng dữ liệu được tạo ra, thu thập và lưu trữ
+trong hệ thống. Khối lượng dữ liệu có thể tăng nhanh theo thời gian do
+sự hoạt động liên tục của các nguồn dữ liệu. Đối với hệ thống truyền
+thống, việc xử lý một tập dữ liệu có kích thước lớn có thể gây ra tình
+trạng thiếu tài nguyên bộ nhớ, tăng thời gian truy vấn và làm giảm hiệu
+năng xử lý. Trong kiến trúc Big Data, vấn đề này thường được giải quyết
+thông qua:
+
+\begin{itemize}
+\tightlist
+\item
+  Phân chia dữ liệu thành nhiều phần (Partitioning).
+\item
+  Lưu trữ dữ liệu phân tán.
+\item
+  Xử lý song song trên nhiều tiến trình hoặc nút tính toán.
+\item
+  Sử dụng các hệ quản trị cơ sở dữ liệu tối ưu cho từng loại truy vấn.
+\end{itemize}
+
+Trong dự án này hệ thống thu thập dữ liệu từ nhiều nhà cung cấp tài
+chính, bao gồm dữ liệu cổ phiếu, tiền mã hóa, ngoại hối và các chỉ số
+kinh tế. Dữ liệu được đưa vào Kafka, xử lý thông qua Flink và lưu trữ
+trong ClickHouse. Khi lượng dữ liệu tăng lên, kiến trúc cần có khả năng
+tiếp nhận và xử lý nhiều sự kiện mà không phụ thuộc hoàn toàn vào năng
+lực của một tiến trình đơn lẻ.
+
+\subsubsection{b. Velocity -- Tốc độ phát sinh và xử lý dữ
+liệu}\label{b.-velocity-tux1ed1c-ux111ux1ed9-phuxe1t-sinh-vuxe0-xux1eed-luxfd-dux1eef-liux1ec7u}
+
+Velocity mô tả tốc độ dữ liệu được tạo ra, truyền tải và xử lý trong hệ
+thống. Đối với các hệ thống dữ liệu truyền thống, dữ liệu thường được
+thu thập theo từng khoảng thời gian và xử lý theo lô. Tuy nhiên, trong
+những trường hợp yêu cầu thông tin được cập nhật liên tục, việc chờ đến
+khi kết thúc một chu kỳ xử lý có thể làm giảm giá trị của dữ liệu.
+Stream Processing cho phép hệ thống tiếp nhận và xử lý các sự kiện ngay
+khi chúng được tạo ra hoặc nhận được.
+
+Các chỉ số thường được sử dụng để đánh giá đặc trưng Velocity bao gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Throughput: số lượng sự kiện được xử lý trong một đơn vị thời gian.
+\item
+  Latency: khoảng thời gian cần thiết để một sự kiện đi qua một hoặc
+  nhiều giai đoạn xử lý.
+\item
+  Ingestion Rate: tốc độ tiếp nhận dữ liệu đầu vào.
+\item
+  Processing Rate: tốc độ xử lý dữ liệu của hệ thống.
+\end{itemize}
+
+Trong dự án Apache Kafka đảm nhiệm việc tiếp nhận và phân phối sự kiện
+dữ liệu, trong khi Apache Flink thực hiện xử lý dữ liệu luồng. Sự kết
+hợp này cho phép xây dựng quy trình xử lý dữ liệu liên tục thay vì phải
+chờ tập hợp toàn bộ dữ liệu trước khi thực hiện phân tích.
+
+\subsubsection{c.~Variety -- Sự đa dạng của dữ
+liệu}\label{c.-variety-sux1ef1-ux111a-dux1ea1ng-cux1ee7a-dux1eef-liux1ec7u}
+
+Variety thể hiện sự khác biệt về cấu trúc, định dạng và nguồn gốc dữ
+liệu. Trong thực tế, dữ liệu có thể tồn tại dưới nhiều hình thức:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2273}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4659}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3068}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Loại dữ liệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đặc điểm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ví dụ
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Structured Data & Có cấu trúc rõ ràng, tuân theo Schema & Bảng giá cổ
+phiếu, tỷ giá \\
+Semi-structured Data & Có cấu trúc nhưng không cố định hoàn toàn & JSON,
+XML \\
+Unstructured Data & Không tuân theo cấu trúc bảng cố định & Văn bản,
+hình ảnh, âm thanh \\
+\end{longtable}
+}
+
+Việc tích hợp dữ liệu từ nhiều nguồn đòi hỏi hệ thống phải có khả năng
+chuyển đổi và chuẩn hóa dữ liệu trước khi đưa vào lưu trữ hoặc phân
+tích. Trong dự án sử dụng dữ liệu từ nhiều nhà cung cấp dữ liệu tài
+chính và mỗi nguồn sử dụng những cấu trúc JSON khác nhau, tên trường
+khác nhau và cách biểu diễn thời gian khác nhau. Vì vậy, hệ thống cần
+chuẩn hóa dữ liệu đầu vào nhằm đảm bảo khả năng xử lý thống nhất ở các
+giai đoạn tiếp theo.
+
+\subsubsection{d.~Veracity -- Độ tin cậy của dữ
+liệu}\label{d.-veracity-ux111ux1ed9-tin-cux1eady-cux1ee7a-dux1eef-liux1ec7u}
+
+Veracity phản ánh mức độ chính xác, nhất quán và đáng tin cậy của dữ
+liệu. Dữ liệu thu thập từ các hệ thống bên ngoài có thể gặp nhiều vấn đề
+như:
+
+\begin{itemize}
+\tightlist
+\item
+  Giá trị bị thiếu.
+\item
+  Dữ liệu sai định dạng.
+\item
+  Bản ghi trùng lặp.
+\item
+  Timestamp không hợp lệ.
+\item
+  Giá trị nằm ngoài phạm vi hợp lý.
+\item
+  Sự không đồng nhất giữa các nguồn dữ liệu.
+\end{itemize}
+
+Do đó, hệ thống Big Data cần có những cơ chế kiểm tra, xác thực và xử lý
+dữ liệu không hợp lệ. Trong quy trình xử lý của hệ thống, dữ liệu được
+tiếp nhận từ Kafka và xử lý thông qua Flink. Các bước phân tích, chuyển
+đổi và xử lý lỗi giúp hạn chế việc dữ liệu không hợp lệ được ghi trực
+tiếp vào hệ thống lưu trữ. Cơ chế xử lý bản ghi lỗi và Dead Letter Queue
+cũng góp phần hỗ trợ kiểm soát chất lượng dữ liệu.
+
+\subsubsection{e. Value -- Giá trị dữ
+liệu}\label{e.-value-giuxe1-trux1ecb-dux1eef-liux1ec7u}
+
+Value thể hiện khả năng khai thác thông tin hữu ích từ dữ liệu. Một hệ
+thống Big Data không chỉ cần thu thập và lưu trữ lượng dữ liệu lớn mà
+còn phải cung cấp khả năng biến dữ liệu thành thông tin có ý nghĩa phục
+vụ quá trình phân tích và ra quyết định. Trong lĩnh vực tài chính, dữ
+liệu sau khi được xử lý có thể được sử dụng để:
+
+\begin{itemize}
+\tightlist
+\item
+  Theo dõi biến động giá tài sản.
+\item
+  Phân tích xu hướng thị trường.
+\item
+  Tính toán các chỉ báo kỹ thuật.
+\item
+  Đánh giá mức độ biến động.
+\item
+  Hỗ trợ quan sát các chỉ số kinh tế.
+\end{itemize}
+
+Trong hệ thống ClickHouse cung cấp khả năng truy vấn phân tích dữ liệu,
+trong khi Grafana hỗ trợ trực quan hóa các chỉ số tài chính và trạng
+thái hoạt động của hệ thống. \#\#\#\# Tổng hợp mô hình 5V
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1324}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3824}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4853}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Đặc trưng
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ý nghĩa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Thành phần liên quan trong đề tài
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Volume & Khối lượng dữ liệu lớn & Kafka, ClickHouse \\
+Velocity & Tốc độ phát sinh và xử lý & Kafka, Flink \\
+Variety & Đa dạng nguồn và định dạng & Data Producers, Flink \\
+Veracity & Độ chính xác và tin cậy & Flink, xử lý lỗi, Deduplication \\
+Value & Khai thác giá trị dữ liệu & ClickHouse, Grafana \\
+\end{longtable}
+}
+
+Mô hình 5V cho thấy một hệ thống Big Data cần được thiết kế như một quy
+trình xử lý tổng thể. Mỗi thành phần đảm nhiệm một vai trò riêng nhưng
+phải phối hợp với những thành phần còn lại để đáp ứng các yêu cầu về thu
+thập, xử lý, lưu trữ và khai thác dữ liệu.
+
+\subsection{2.1.3. Kiến trúc hệ thống Big
+Data}\label{kiux1ebfn-truxfac-hux1ec7-thux1ed1ng-big-data}
+
+Để đáp ứng các yêu cầu về khối lượng, tốc độ và sự đa dạng của dữ liệu,
+hệ thống Big Data thường được tổ chức thành nhiều lớp chức năng. Mỗi lớp
+đảm nhiệm một giai đoạn trong vòng đời dữ liệu, từ thu thập đến khai
+thác thông tin. Một kiến trúc Big Data điển hình có thể bao gồm các lớp
+sau:
+
+\textbf{a. Data Source Layer}
+
+Đây là lớp cung cấp dữ liệu đầu vào cho hệ thống. Nguồn dữ liệu có thể
+đến từ cơ sở dữ liệu, API, thiết bị IoT, hệ thống giao dịch hoặc các nền
+tảng trực tuyến. Đặc điểm của lớp này là dữ liệu có thể được tạo ra từ
+nhiều hệ thống độc lập, có định dạng và tần suất phát sinh khác nhau.
+
+\textbf{b. Data Ingestion Layer}
+
+Lớp này chịu trách nhiệm tiếp nhận dữ liệu từ các nguồn bên ngoài và đưa
+vào hệ thống xử lý tập trung. Các nhiệm vụ chính bao gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Kết nối với các nguồn dữ liệu.
+\item
+  Thu thập dữ liệu theo lịch trình hoặc liên tục.
+\item
+  Kiểm tra dữ liệu đầu vào.
+\item
+  Đóng gói dữ liệu theo định dạng phù hợp.
+\item
+  Chuyển dữ liệu đến hệ thống truyền tải.
+\end{itemize}
+
+\textbf{c.~Data Storage and Messaging Layer}
+
+Lớp này đảm nhiệm việc tiếp nhận, lưu giữ tạm thời và phân phối dữ liệu
+giữa các thành phần trong hệ thống. Một hệ thống truyền tải thông điệp
+phân tán như Apache Kafka có thể đảm nhiệm vai trò này. Thay vì yêu cầu
+các thành phần sản xuất dữ liệu kết nối trực tiếp với thành phần xử lý,
+Kafka đóng vai trò trung gian, giúp giảm sự phụ thuộc giữa Producer và
+Consumer.
+
+\textbf{d.~Data Processing Layer}
+
+Đây là lớp thực hiện các phép biến đổi và tính toán trên dữ liệu đã thu
+thập. Các hoạt động phổ biến bao gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Làm sạch dữ liệu.
+\item
+  Chuẩn hóa cấu trúc dữ liệu.
+\item
+  Lọc dữ liệu.
+\item
+  Kết hợp dữ liệu từ nhiều nguồn.
+\item
+  Tính toán các chỉ số tổng hợp.
+\item
+  Xử lý dữ liệu theo cửa sổ thời gian.
+\end{itemize}
+
+Trong hệ thống xử lý dữ liệu luồng, Apache Flink có thể thực hiện những
+nhiệm vụ này theo mô hình xử lý phân tán.
+
+\textbf{e. Data Storage Layer}
+
+Sau khi được xử lý, dữ liệu cần được lưu trữ để phục vụ truy vấn, phân
+tích và khai thác. Việc lựa chọn công nghệ lưu trữ phụ thuộc vào mục
+đích sử dụng. Ví dụ:
+
+\begin{itemize}
+\tightlist
+\item
+  Hệ quản trị quan hệ phù hợp với các giao dịch có cấu trúc.
+\item
+  Hệ thống lưu trữ phân tán phù hợp với dữ liệu có quy mô lớn.
+\item
+  Cơ sở dữ liệu dạng cột phù hợp với các truy vấn phân tích trên nhiều
+  bản ghi.
+\end{itemize}
+
+Trong đề tài, ClickHouse đảm nhiệm vai trò lưu trữ dữ liệu phục vụ phân
+tích.
+
+\textbf{f.~Data Analytics and Visualization Layer}
+
+Lớp cuối cùng cung cấp khả năng truy vấn, tổng hợp và biểu diễn dữ liệu
+dưới dạng thông tin dễ tiếp cận. Các công cụ trực quan hóa cho phép
+người dùng quan sát sự biến động của dữ liệu, theo dõi các chỉ số và
+giám sát hoạt động của hệ thống. Trong đề tài, Grafana được sử dụng để
+kết nối với ClickHouse và xây dựng các Dashboard.
+
+\subsection{2.1.4. Xử lý dữ liệu phân
+tán}\label{xux1eed-luxfd-dux1eef-liux1ec7u-phuxe2n-tuxe1n}
+
+Xử lý dữ liệu phân tán là phương pháp chia nhỏ công việc xử lý và phân
+phối chúng đến nhiều tiến trình hoặc nút tính toán khác nhau. Thay vì
+yêu cầu một máy tính thực hiện toàn bộ quá trình, hệ thống sử dụng nhiều
+tài nguyên tính toán để xử lý các phần dữ liệu song song. Giả sử một tập
+dữ liệu \(D\) được chia thành \(n\) phần:
+
+\[ D = D_1 \cup D_2 \cup \cdots \cup D_n \]
+
+Trong đó, mỗi \(D_i\) là một phần dữ liệu được giao cho một tiến trình
+xử lý. Kết quả tổng hợp được biểu diễn:
+
+\[ R = F(D_1) \oplus F(D_2) \oplus \cdots \oplus F(D_n) \]
+
+Trong đó:
+
+\begin{itemize}
+\tightlist
+\item
+  \(F\) là hàm xử lý được thực hiện trên từng phần dữ liệu.
+\item
+  \(\oplus\) là phép kết hợp kết quả của các tiến trình.
+\end{itemize}
+
+Cách tiếp cận này có thể giúp tăng thông lượng xử lý khi bài toán có thể
+phân chia và kết hợp kết quả phù hợp.
+
+Tuy nhiên, xử lý phân tán cũng phát sinh một số vấn đề:
+
+\begin{itemize}
+\tightlist
+\item
+  Chi phí truyền dữ liệu giữa các nút.
+\item
+  Đồng bộ hóa trạng thái.
+\item
+  Phân phối công việc không đồng đều.
+\item
+  Xử lý lỗi khi một tiến trình hoặc nút tính toán gặp sự cố.
+\item
+  Đảm bảo tính nhất quán của kết quả.
+\end{itemize}
+
+Một số khái niệm quan trọng trong xử lý phân tán:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Khái niệm & Ý nghĩa \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Parallelism & Khả năng thực hiện nhiều tác vụ đồng thời \\
+Partitioning & Chia dữ liệu thành các phần độc lập \\
+Replication & Tạo bản sao dữ liệu trên nhiều nút \\
+Fault Tolerance & Khả năng tiếp tục hoạt động khi xảy ra lỗi \\
+Scalability & Khả năng đáp ứng khi quy mô công việc tăng \\
+Load Balancing & Phân phối công việc giữa các tài nguyên \\
+\end{longtable}
+}
+
+Trong đề tài Kafka sử dụng Partition để phân chia luồng dữ liệu; Flink
+sử dụng các Task và Subtask để thực hiện xử lý song song; ClickHouse tổ
+chức dữ liệu thành các phần lưu trữ và sử dụng cơ chế hợp nhất dữ liệu ở
+tầng lưu trữ. Như vậy, tính phân tán được thể hiện ở nhiều giai đoạn
+khác nhau chứ không chỉ nằm trong một công nghệ riêng lẻ.
+
+\section{2.2. Các mô hình xử lý dữ liệu trong Big
+Data}\label{cuxe1c-muxf4-huxecnh-xux1eed-luxfd-dux1eef-liux1ec7u-trong-big-data}
+
+Trong hệ thống Big Data, cách tổ chức xử lý dữ liệu ảnh hưởng trực tiếp
+đến độ trễ, thông lượng, khả năng mở rộng và độ phức tạp của kiến trúc.
+Hai mô hình cơ bản là Batch Processing và Stream Processing.
+
+\subsection{2.2.1. Xử lý dữ liệu theo lô (Batch
+Processing)}\label{xux1eed-luxfd-dux1eef-liux1ec7u-theo-luxf4-batch-processing}
+
+Batch Processing là phương pháp thu thập dữ liệu trong một khoảng thời
+gian hoặc một tập dữ liệu xác định, sau đó thực hiện xử lý toàn bộ tập
+dữ liệu đó như một đơn vị công việc.
+
+Quy trình cơ bản:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Thu thập dữ liệu.
+\item
+  Lưu trữ dữ liệu vào hệ thống.
+\item
+  Tập hợp dữ liệu thành một tập dữ liệu hữu hạn.
+\item
+  Thực hiện các phép biến đổi và tính toán.
+\item
+  Lưu kết quả vào hệ thống đích.
+\end{enumerate}
+
+Ví dụ, một hệ thống tài chính có thể thu thập dữ liệu giao dịch trong
+một ngày và thực hiện tính toán tổng khối lượng giao dịch vào cuối ngày.
+
+Một đặc điểm của Batch Processing là quá trình xử lý thường được kích
+hoạt theo lịch trình hoặc khi tập dữ liệu đạt đến một điều kiện xác
+định.
+
+\textbf{Ưu điểm:}
+
+\begin{itemize}
+\tightlist
+\item
+  Phù hợp với việc xử lý khối lượng dữ liệu lịch sử lớn.
+\item
+  Dễ tổ chức các công việc tính toán theo từng giai đoạn.
+\item
+  Có thể tối ưu hiệu năng khi xử lý dữ liệu theo lô lớn.
+\item
+  Thuận lợi cho các phép tính tổng hợp và phân tích lịch sử.
+\end{itemize}
+
+\textbf{Hạn chế:}
+
+\begin{itemize}
+\tightlist
+\item
+  Kết quả không được cập nhật liên tục.
+\item
+  Thời gian chờ phụ thuộc vào chu kỳ thu thập dữ liệu.
+\item
+  Không phù hợp với những ứng dụng yêu cầu phản hồi nhanh.
+\item
+  Có thể gây ra độ trễ lớn nếu dữ liệu chỉ được xử lý vào cuối chu kỳ.
+\end{itemize}
+
+\subsection{2.2.2. Xử lý dữ liệu luồng (Stream
+Processing)}\label{xux1eed-luxfd-dux1eef-liux1ec7u-luux1ed3ng-stream-processing}
+
+Stream Processing là phương pháp xử lý dữ liệu liên tục khi các sự kiện
+được tạo ra hoặc tiếp nhận từ nguồn dữ liệu Thay vì chờ tập hợp toàn bộ
+dữ liệu, hệ thống xử lý từng sự kiện hoặc một nhóm sự kiện nhỏ ngay khi
+chúng sẵn sàng.
+
+Quy trình cơ bản:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Nguồn dữ liệu tạo ra sự kiện.
+\item
+  Sự kiện được truyền vào hệ thống xử lý.
+\item
+  Hệ thống kiểm tra và biến đổi dữ liệu.
+\item
+  Kết quả được cập nhật vào hệ thống lưu trữ hoặc hệ thống đầu ra.
+\item
+  Quy trình tiếp tục khi có sự kiện mới.
+\end{enumerate}
+
+Ví dụ, khi một giao dịch tiền mã hóa phát sinh, hệ thống có thể tiếp
+nhận sự kiện, kiểm tra thông tin giao dịch và đưa dữ liệu vào hệ thống
+phân tích mà không cần chờ đến cuối ngày.
+
+\textbf{Ưu điểm:}
+
+\begin{itemize}
+\tightlist
+\item
+  Giảm thời gian chờ trước khi xử lý dữ liệu.
+\item
+  Hỗ trợ phân tích dữ liệu gần thời gian thực.
+\item
+  Phù hợp với các hệ thống có dữ liệu phát sinh liên tục.
+\item
+  Cho phép phát hiện sự kiện và biến động ngay trong quá trình vận hành.
+\end{itemize}
+
+\textbf{Hạn chế:}
+
+\begin{itemize}
+\tightlist
+\item
+  Phức tạp trong việc quản lý trạng thái xử lý.
+\item
+  Phải xử lý dữ liệu đến muộn hoặc không đúng thứ tự.
+\item
+  Cần cơ chế phục hồi khi tiến trình gặp lỗi.
+\item
+  Việc đảm bảo tính chính xác khi xử lý dữ liệu phân tán đòi hỏi thiết
+  kế cẩn thận.
+\end{itemize}
+
+\subsection{2.2.3. So sánh Batch Processing và Stream
+Processing}\label{so-suxe1nh-batch-processing-vuxe0-stream-processing}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4533}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tiêu chí
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Batch Processing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stream Processing
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Đầu vào & Tập dữ liệu hữu hạn & Luồng dữ liệu liên tục \\
+Cách xử lý & Theo từng lô & Liên tục \\
+Độ trễ & Thường cao hơn & Có thể thấp \\
+Khả năng cập nhật & Theo chu kỳ & Liên tục \\
+Quản lý trạng thái & Thường đơn giản hơn & Phức tạp hơn \\
+Xử lý dữ liệu lịch sử & Phù hợp & Có thể thực hiện \\
+Ứng dụng & Báo cáo định kỳ, ETL & Giám sát, phân tích thời gian thực \\
+\end{longtable}
+}
+
+Cần lưu ý rằng Stream Processing không đồng nghĩa với việc mỗi bản ghi
+luôn được xử lý ngay lập tức. Độ trễ thực tế còn phụ thuộc vào cấu hình
+hệ thống, tốc độ nguồn dữ liệu, cơ chế gom nhóm, tài nguyên tính toán và
+hệ thống lưu trữ.
+
+\subsection{2.2.4. Lambda Architecture}\label{lambda-architecture}
+
+Lambda Architecture là mô hình kiến trúc dữ liệu lớn kết hợp xử lý theo
+lô và xử lý luồng nhằm đáp ứng đồng thời nhu cầu phân tích dữ liệu lịch
+sử và dữ liệu mới phát sinh.
+
+Kiến trúc này thường gồm ba lớp:
+
+\textbf{a. Batch Layer} Lưu trữ dữ liệu lịch sử và thực hiện các phép
+tính trên tập dữ liệu lớn. Kết quả thường có độ chính xác cao nhưng cần
+thời gian xử lý. \textbf{b. Speed Layer} Xử lý dữ liệu mới phát sinh
+liên tục nhằm cung cấp kết quả với độ trễ thấp. \textbf{c.~Serving
+Layer} Tiếp nhận kết quả từ Batch Layer và Speed Layer, sau đó cung cấp
+dữ liệu cho các ứng dụng truy vấn và phân tích.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/a8056392135c0c62ef722e862efb09ef94ed77e4.jpg}}
+\caption{Lambda Architecture \textbar{} element61}
+\end{figure}
+
+Ưu điểm của Lambda Architecture là có thể kết hợp khả năng phân tích
+lịch sử với khả năng cập nhật nhanh. Tuy nhiên, kiến trúc này có nhược
+điểm là phải duy trì hai quy trình xử lý riêng biệt. Logic nghiệp vụ có
+thể phải được triển khai ở cả Batch Layer và Speed Layer, làm tăng độ
+phức tạp trong phát triển và bảo trì.
+
+\subsection{2.2.5. Kappa Architecture}\label{kappa-architecture}
+
+Kappa Architecture là một mô hình kiến trúc tập trung vào xử lý dữ liệu
+luồng. Thay vì duy trì hai quy trình xử lý riêng biệt như Lambda
+Architecture, Kappa sử dụng một pipeline xử lý luồng làm trung tâm. Dữ
+liệu được lưu giữ trong một hệ thống log phân tán. Khi cần xử lý lại dữ
+liệu lịch sử, hệ thống có thể đọc lại các sự kiện từ vị trí thích hợp
+trong log và thực hiện lại quá trình xử lý.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/2d9d7c9e7ccc4e40496b5fe7fc1cce06c200e07f.jpg}}
+\caption{Exploring Kappa Architecture with Pathway}
+\end{figure}
+
+Ưu điểm:
+
+\begin{itemize}
+\tightlist
+\item
+  Giảm sự trùng lặp logic giữa Batch và Speed Layer.
+\item
+  Kiến trúc tập trung vào xử lý luồng.
+\item
+  Hỗ trợ Replay dữ liệu.
+\item
+  Phù hợp với các ứng dụng có nguồn dữ liệu phát sinh liên tục.
+\end{itemize}
+
+Hạn chế:
+
+\begin{itemize}
+\tightlist
+\item
+  Phụ thuộc vào khả năng lưu giữ và Replay dữ liệu.
+\item
+  Việc xử lý lại dữ liệu lịch sử có thể tiêu tốn nhiều tài nguyên.
+\item
+  Cần thiết kế cẩn thận về trạng thái và khả năng phục hồi.
+\end{itemize}
+
+\subsection{2.2.6. Mô hình xử lý được áp dụng trong đề
+tài}\label{muxf4-huxecnh-xux1eed-luxfd-ux111ux1b0ux1ee3c-uxe1p-dux1ee5ng-trong-ux111ux1ec1-tuxe0i}
+
+Đề tài sử dụng kiến trúc xử lý dữ liệu luồng với Apache Kafka đóng vai
+trò trung gian truyền tải và Apache Flink thực hiện xử lý dữ liệu.
+
+Luồng xử lý tổng quát:
+
+\begin{verbatim}
+Nguồn dữ liệu
+      |
+      v
+Data Producers
+      |
+      v
+Apache Kafka
+      |
+      v
+Apache Flink
+      |
+      v
+ClickHouse
+      |
+      v
+Grafana
+\end{verbatim}
+
+Cách tổ chức này có một số đặc điểm gần với tư tưởng của Kappa
+Architecture:
+
+\begin{itemize}
+\tightlist
+\item
+  Dữ liệu được tiếp nhận và lưu giữ trong Kafka.
+\item
+  Flink thực hiện xử lý dữ liệu liên tục.
+\item
+  Kafka hỗ trợ đọc lại dữ liệu theo Offset trong thời gian lưu giữ.
+\item
+  ClickHouse cung cấp dữ liệu đã xử lý cho hoạt động phân tích.
+\end{itemize}
+
+Tuy nhiên, không nên khẳng định hệ thống triển khai đầy đủ Kappa
+Architecture chỉ dựa trên sơ đồ này. Để đạt được khả năng Replay và tái
+xử lý lịch sử hoàn chỉnh, cần xem xét thêm chiến lược quản lý Offset,
+thời gian lưu giữ dữ liệu, trạng thái Flink và tính nhất quán khi ghi dữ
+liệu đầu ra.
+
+Nghiên cứu của Carbone và cộng sự (2015) trình bày cách Apache Flink
+thống nhất xử lý dữ liệu luồng và dữ liệu theo lô trên một mô hình thực
+thi chung. Đây là cơ sở lý thuyết phù hợp để giải thích việc lựa chọn
+Flink cho hệ thống.
+
+\section{2.3. Thu thập và tích hợp dữ liệu trong Big
+Data}\label{thu-thux1eadp-vuxe0-tuxedch-hux1ee3p-dux1eef-liux1ec7u-trong-big-data}
+
+\subsection{2.3.1. Khái niệm Data
+Ingestion}\label{khuxe1i-niux1ec7m-data-ingestion}
+
+Data Ingestion là quá trình thu thập dữ liệu từ các nguồn khác nhau và
+đưa dữ liệu vào một hệ thống lưu trữ hoặc xử lý tập trung. Trong kiến
+trúc Big Data, Data Ingestion là bước đầu tiên của Data Pipeline. Chất
+lượng và hiệu quả của quá trình này ảnh hưởng trực tiếp đến những giai
+đoạn tiếp theo.
+
+Các nguồn dữ liệu thường gặp:
+
+\begin{itemize}
+\tightlist
+\item
+  API từ các dịch vụ bên ngoài.
+\item
+  Cơ sở dữ liệu quan hệ.
+\item
+  Cơ sở dữ liệu NoSQL.
+\item
+  Hệ thống giao dịch.
+\item
+  Thiết bị IoT.
+\item
+  Tệp dữ liệu và hệ thống lưu trữ.
+\end{itemize}
+
+Có hai phương thức thu thập dữ liệu phổ biến:
+
+\textbf{a. Batch Ingestion}
+
+Dữ liệu được thu thập theo từng đợt hoặc theo lịch trình.
+
+Ví dụ: hệ thống lấy dữ liệu tỷ giá mỗi 30 phút và gửi vào hệ thống xử
+lý.
+
+\textbf{b. Streaming Ingestion}
+
+Dữ liệu được tiếp nhận liên tục khi có sự kiện mới.
+
+Ví dụ: hệ thống nhận các sự kiện giao dịch từ Binance thông qua
+WebSocket và chuyển chúng đến Kafka.
+
+Trong dự án, các Producer được tổ chức thành những nhóm theo lĩnh vực dữ
+liệu: \texttt{equities}, \texttt{crypto}, \texttt{forex} và
+\texttt{macro}.
+
+\subsection{2.3.2. Data Pipeline}\label{data-pipeline}
+
+Data Pipeline là chuỗi các bước xử lý dữ liệu được tổ chức nhằm chuyển
+dữ liệu từ nguồn ban đầu thành dữ liệu có thể sử dụng ở hệ thống đích.
+
+Một Data Pipeline cơ bản có thể được mô tả như sau:
+
+\[ Source \rightarrow Ingestion \rightarrow Processing \rightarrow Storage \rightarrow Analytics \]
+
+Trong đó:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Giai đoạn & Chức năng \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Source & Tạo hoặc cung cấp dữ liệu \\
+Ingestion & Tiếp nhận dữ liệu \\
+Processing & Làm sạch và biến đổi \\
+Storage & Lưu trữ dữ liệu \\
+Analytics & Truy vấn và khai thác thông tin \\
+\end{longtable}
+}
+
+Một Data Pipeline cần đảm bảo các yêu cầu:
+
+\begin{itemize}
+\tightlist
+\item
+  Tính liên tục của luồng dữ liệu.
+\item
+  Khả năng xử lý lỗi.
+\item
+  Khả năng mở rộng.
+\item
+  Tính nhất quán của dữ liệu.
+\item
+  Khả năng giám sát và kiểm tra.
+\end{itemize}
+
+Trong đề tài, Data Pipeline được triển khai bằng cách kết hợp Python
+Producers, Kafka, Flink, ClickHouse và Grafana.
+
+\subsection{2.3.3. ETL và ELT}\label{etl-vuxe0-elt}
+
+ETL và ELT là hai phương pháp phổ biến trong quá trình tích hợp và xử lý
+dữ liệu.
+
+\textbf{a. ETL -- Extract, Transform, Load}
+
+ETL gồm ba bước:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Extract: trích xuất dữ liệu từ nguồn.
+\item
+  Transform: làm sạch, chuẩn hóa và biến đổi dữ liệu.
+\item
+  Load: ghi dữ liệu vào hệ thống đích.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/58f06eefd92ec3e8f38d99d7822f41044456df72.jpg}}
+\caption{Understanding Data Pipelines: From Ingestion to Consumption}
+\end{figure}
+
+Ví dụ, dữ liệu giá cổ phiếu được thu thập từ API, chuyển đổi timestamp,
+chuẩn hóa tên trường và kiểm tra giá trị trước khi ghi vào cơ sở dữ
+liệu.
+
+\textbf{b. ELT -- Extract, Load, Transform}
+
+ELT thay đổi thứ tự giữa hai bước Transform và Load:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Extract: thu thập dữ liệu.
+\item
+  Load: đưa dữ liệu vào hệ thống lưu trữ.
+\item
+  Transform: thực hiện biến đổi trong hệ thống đích.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/18ced58ec42342f66855309c082d9b4816cf9cd2.jpg}}
+\caption{ETL vs ELT: Which One Should You Use and Why? - DEV Community}
+\end{figure}
+
+ELT thường phù hợp với các nền tảng lưu trữ có khả năng tính toán và
+truy vấn phân tích mạnh.
+
+\subsection{2.3.4. So sánh ETL và ELT}\label{so-suxe1nh-etl-vuxe0-elt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2211}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4105}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3684}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tiêu chí
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ETL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ELT
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Thứ tự & Extract -- Transform -- Load & Extract -- Load -- Transform \\
+Nơi biến đổi & Trước khi lưu trữ & Sau khi lưu trữ \\
+Dữ liệu đầu vào & Thường được chuẩn hóa trước & Có thể giữ gần với dữ
+liệu gốc \\
+Yêu cầu hệ thống đích & Tập trung lưu trữ & Có khả năng xử lý và biến
+đổi \\
+Phù hợp & Quy trình tích hợp dữ liệu truyền thống & Nền tảng phân tích
+dữ liệu hiện đại \\
+\end{longtable}
+}
+
+Trong hệ thống được nghiên cứu, quá trình xử lý không hoàn toàn tương
+ứng với một quy trình ETL hoặc ELT truyền thống. Dữ liệu được biến đổi
+một phần trong Flink trước khi ghi vào ClickHouse; sau đó các View trong
+ClickHouse tiếp tục thực hiện những phép biến đổi và tính toán phục vụ
+phân tích. Do đó, có thể mô tả đây là một \textbf{pipeline xử lý kết hợp
+giữa biến đổi trong luồng và biến đổi tại tầng lưu trữ}.
+
+\subsection{2.3.5. Data Serialization}\label{data-serialization}
+
+Serialization là quá trình chuyển đổi dữ liệu hoặc đối tượng trong bộ
+nhớ thành một định dạng có thể truyền tải hoặc lưu trữ.
+
+Trong các hệ thống phân tán, Serialization đóng vai trò quan trọng vì dữ
+liệu phải được truyền giữa những thành phần có thể được viết bằng các
+ngôn ngữ lập trình hoặc chạy trên những môi trường khác nhau.
+
+Các định dạng thường gặp:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Định dạng & Đặc điểm \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+JSON & Dễ đọc, linh hoạt, phổ biến trong API \\
+XML & Có cấu trúc phân cấp, hỗ trợ Schema \\
+Avro & Hỗ trợ Schema và Serialization nhị phân \\
+Protocol Buffers & Định dạng nhị phân gọn, có Schema \\
+Parquet & Định dạng lưu trữ dạng cột, phù hợp phân tích \\
+\end{longtable}
+}
+
+Trong dự án, dữ liệu được các Producer gửi đến Kafka và được Flink phân
+tích, chuyển đổi. Các nhà cung cấp sử dụng nhiều nguồn dữ liệu khác
+nhau, vì vậy việc chuẩn hóa cấu trúc dữ liệu là một nhiệm vụ quan trọng
+của hệ thống.
+
+\section{2.4. Hệ thống truyền tải thông điệp phân tán -- Apache
+Kafka}\label{hux1ec7-thux1ed1ng-truyux1ec1n-tux1ea3i-thuxf4ng-ux111iux1ec7p-phuxe2n-tuxe1n-apache-kafka}
+
+\subsection{2.4.1. Tổng quan về Apache
+Kafka}\label{tux1ed5ng-quan-vux1ec1-apache-kafka}
+
+Apache Kafka là một nền tảng truyền tải sự kiện phân tán (Distributed
+Event Streaming Platform), được thiết kế để thu thập, lưu trữ và phân
+phối lượng lớn sự kiện với khả năng mở rộng cao. Kafka ban đầu được phát
+triển tại LinkedIn nhằm giải quyết nhu cầu thu thập và xử lý dữ liệu log
+có thông lượng cao và độ trễ thấp. Trong nghiên cứu \emph{Kafka: A
+Distributed Messaging System for Log Processing}, Kreps, Narkhede và Rao
+(2011) trình bày kiến trúc Kafka dựa trên mô hình log phân tán, trong đó
+dữ liệu được ghi tuần tự và có thể được tiêu thụ bởi nhiều ứng dụng khác
+nhau.
+
+Trong hệ thống Big Data, Kafka đóng vai trò trung gian giữa các thành
+phần sản xuất dữ liệu và các thành phần xử lý dữ liệu.
+
+Thay vì kết nối trực tiếp từng Producer với từng Consumer, Kafka cung
+cấp một hệ thống trung gian giúp:
+
+\begin{itemize}
+\tightlist
+\item
+  Tách biệt quá trình thu thập và xử lý dữ liệu.
+\item
+  Tiếp nhận dữ liệu từ nhiều Producer.
+\item
+  Phân phối dữ liệu đến nhiều Consumer.
+\item
+  Lưu giữ dữ liệu theo chính sách Retention.
+\item
+  Hỗ trợ đọc lại dữ liệu.
+\item
+  Phân phối tải thông qua Partition.
+\end{itemize}
+
+\subsection{2.4.2. Kiến trúc tổng quan của
+Kafka}\label{kiux1ebfn-truxfac-tux1ed5ng-quan-cux1ee7a-kafka}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/57a7488e9e73ca873b0762d57de89d42000aeb8e.jpg}}
+\caption{All things Kafka - DEV Community}
+\end{figure}
+
+Kiến trúc Kafka gồm các thành phần chính: \textbf{a. Producer}
+
+Producer là thành phần tạo và gửi sự kiện đến Kafka Broker. Một Producer
+có thể gửi dữ liệu đến một hoặc nhiều Topic. Khi gửi sự kiện, Producer
+có thể chỉ định Key để xác định Partition nhận dữ liệu hoặc sử dụng cơ
+chế phân phối mặc định. Trong đề tài, các chương trình Python trong thư
+mục \texttt{producers/src/} đảm nhiệm vai trò thu thập dữ liệu từ các
+nhà cung cấp tài chính và gửi sự kiện đến Kafka.
+
+\textbf{b. Broker}
+
+Broker là một máy chủ Kafka có nhiệm vụ tiếp nhận, lưu trữ và phân phối
+các sự kiện. Một Kafka Cluster có thể bao gồm nhiều Broker. Dữ liệu của
+một Topic có thể được phân chia thành nhiều Partition và phân phối trên
+các Broker khác nhau. Việc sử dụng nhiều Broker giúp tăng khả năng phân
+phối tải và hỗ trợ cơ chế sao chép dữ liệu.
+
+\textbf{c.~Topic}
+
+Topic là đơn vị logic dùng để phân loại sự kiện. Ví dụ:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{equities.prices}: dữ liệu giá cổ phiếu.
+\item
+  \texttt{crypto.trades}: dữ liệu giao dịch tiền mã hóa.
+\item
+  \texttt{forex.rates}: dữ liệu tỷ giá ngoại hối.
+\item
+  \texttt{macro.indicators}: dữ liệu chỉ số kinh tế.
+\end{itemize}
+
+Một Topic có thể nhận dữ liệu từ nhiều Producer và được tiêu thụ bởi
+nhiều Consumer.
+
+\textbf{d.~Consumer}
+
+Consumer là thành phần đọc và xử lý dữ liệu từ Kafka. Consumer có thể
+đăng ký một hoặc nhiều Topic để nhận các sự kiện được gửi đến.
+
+\textbf{e. Consumer Group}
+
+Consumer Group là nhóm các Consumer cùng phối hợp đọc dữ liệu từ một
+hoặc nhiều Topic. Kafka phân phối các Partition cho những Consumer thuộc
+cùng một Group. Thông thường, trong một Consumer Group, một Partition
+chỉ được gán cho tối đa một Consumer tại một thời điểm. Cơ chế này cho
+phép xử lý song song dữ liệu và phân phối tải giữa các Consumer.
+
+\subsection{2.4.3. Topic và Partition}\label{topic-vuxe0-partition}
+
+Topic là đơn vị phân loại dữ liệu, trong khi Partition là đơn vị phân
+chia vật lý và logic của luồng dữ liệu trong Topic. Mỗi Partition là một
+log có thứ tự, trong đó các sự kiện được ghi nối tiếp.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/3093057c4f7442feb30c435253cdc847ac3e535c.jpg}}
+\caption{Medium}
+\end{figure}
+
+Mỗi sự kiện trong Partition được gán một giá trị Offset. Offset là vị
+trí của sự kiện trong Partition và được sử dụng để xác định vị trí đọc
+dữ liệu. Ví dụ:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Partition & Các Offset \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Partition 0 & 0, 1, 2, 3, 4 \\
+Partition 1 & 0, 1, 2, 3, 4 \\
+Partition 2 & 0, 1, 2, 3, 4 \\
+\end{longtable}
+}
+
+Offset chỉ có ý nghĩa trong phạm vi một Partition, không phải số thứ tự
+duy nhất trên toàn bộ Topic.
+
+\textbf{Vai trò của Partition:}
+
+\begin{itemize}
+\tightlist
+\item
+  Cho phép phân phối dữ liệu trên nhiều Broker.
+\item
+  Hỗ trợ nhiều Consumer xử lý song song.
+\item
+  Tăng khả năng mở rộng thông lượng.
+\item
+  Giữ thứ tự sự kiện trong phạm vi từng Partition.
+\item
+  Một điểm quan trọng là Kafka chỉ đảm bảo thứ tự sự kiện trong một
+  Partition, không đảm bảo thứ tự toàn cục giữa các Partition khác nhau.
+\end{itemize}
+
+\subsection{2.4.4. Replication và khả năng chịu
+lỗi}\label{replication-vuxe0-khux1ea3-nux103ng-chux1ecbu-lux1ed7i}
+
+Replication là cơ chế tạo bản sao của Partition trên nhiều Broker nhằm
+tăng khả năng chịu lỗi.
+
+Một Partition có thể có:
+
+\begin{itemize}
+\tightlist
+\item
+  Leader Replica: bản sao đảm nhiệm việc tiếp nhận thao tác đọc và ghi
+  theo cơ chế của Kafka.
+\item
+  Follower Replica: các bản sao đồng bộ dữ liệu từ Leader.
+\end{itemize}
+
+Replication Factor là số lượng bản sao của một Partition.
+
+Ví dụ, khi Replication Factor bằng 3, mỗi Partition được duy trì trên ba
+Broker.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/ef8164788f3d2993e10605c84f8702dc7ecce13b.jpg}}
+\caption{Kafka Replication: Concept \& Best Practices · AutoMQ/automq
+Wiki · GitHub}
+\end{figure}
+
+Một số khái niệm quan trọng:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Replication Factor:} tổng số bản sao của Partition.
+\item
+  \textbf{ISR (In-Sync Replicas):} tập hợp các bản sao đang đồng bộ với
+  Leader theo điều kiện của Kafka.
+\item
+  \textbf{min.insync.replicas:} số lượng bản sao đồng bộ tối thiểu cần
+  đáp ứng trong một số cấu hình ghi dữ liệu.
+\end{itemize}
+
+Replication giúp hạn chế nguy cơ mất dữ liệu khi một Broker gặp sự cố.
+Tuy nhiên, khả năng chịu lỗi thực tế phụ thuộc vào cấu hình, trạng thái
+đồng bộ và cơ chế xác nhận ghi.
+
+đề tài triển khai ba Kafka Broker, cấu hình Replication Factor bằng 3 và
+\texttt{min.insync.replicas} bằng 2. Cụm sử dụng ZooKeeper để quản lý
+metadata theo cấu hình hiện tại.
+
+\subsection{2.4.5. Message Retention}\label{message-retention}
+
+Kafka không xóa sự kiện ngay sau khi Consumer đọc thành công. Thay vào
+đó, dữ liệu được giữ lại theo chính sách Retention.
+
+Retention cho phép:
+
+\begin{itemize}
+\tightlist
+\item
+  Consumer đọc lại dữ liệu.
+\item
+  Nhiều Consumer độc lập khai thác cùng một luồng sự kiện.
+\item
+  Khôi phục quá trình xử lý sau sự cố.
+\item
+  Tái xử lý dữ liệu trong khoảng thời gian còn lưu giữ.
+\end{itemize}
+
+Hai phương pháp quản lý dữ liệu phổ biến là:
+
+\textbf{a. Time-based Retention}
+
+Dữ liệu được giữ lại trong một khoảng thời gian xác định.
+
+\textbf{b. Size-based Retention}
+
+Dữ liệu được giữ lại theo giới hạn dung lượng được cấu hình.
+
+Ngoài ra, Kafka hỗ trợ Log Compaction, cho phép duy trì trạng thái mới
+nhất theo Key thay vì chỉ xóa dữ liệu dựa trên thời gian. Trong dự án:
+
+\begin{itemize}
+\tightlist
+\item
+  Các Topic dữ liệu tick được giữ trong Kafka 7 ngày.
+\item
+  Các Topic dữ liệu fundamentals được giữ 30 ngày.
+\item
+  Topic \texttt{fundamentals.filings} sử dụng cơ chế Compaction.
+\end{itemize}
+
+\subsection{2.4.6. Delivery Semantics -- Cơ chế đảm bảo phân phối thông
+điệp}\label{delivery-semantics-cux1a1-chux1ebf-ux111ux1ea3m-bux1ea3o-phuxe2n-phux1ed1i-thuxf4ng-ux111iux1ec7p}
+
+Trong hệ thống phân tán, việc đảm bảo dữ liệu không bị mất hoặc xử lý
+lặp là một vấn đề quan trọng. Ba cơ chế phân phối phổ biến:
+
+\textbf{a. At-most-once}
+
+Mỗi sự kiện được xử lý tối đa một lần. Ưu điểm là hạn chế xử lý trùng
+lặp, nhưng có thể mất dữ liệu nếu sự cố xảy ra trước khi xử lý hoàn tất.
+
+\textbf{b. At-least-once}
+
+Mỗi sự kiện được xử lý ít nhất một lần. Nếu hệ thống gặp lỗi trước khi
+xác nhận hoàn thành, sự kiện có thể được đọc và xử lý lại. Vì vậy, dữ
+liệu đầu ra có thể bị trùng lặp.
+
+\textbf{c.~Exactly-once}
+
+Mục tiêu là đảm bảo mỗi sự kiện chỉ tạo ra một hiệu ứng kết quả logic
+duy nhất trong phạm vi đảm bảo được thiết kế. Để đạt được điều này, hệ
+thống phải phối hợp cơ chế lưu trạng thái, checkpoint, transaction hoặc
+khả năng ghi idempotent của hệ thống đích.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1529}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4235}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4235}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cơ chế
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nguy cơ mất dữ liệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nguy cơ trùng lặp
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+At-most-once & Có thể & Thấp \\
+At-least-once & Được hạn chế nếu cấu hình đúng & Có thể \\
+Exactly-once & Được kiểm soát trong phạm vi bảo đảm & Được kiểm soát
+trong phạm vi bảo đảm \\
+\end{longtable}
+}
+
+dự án sử dụng cơ chế At-least-once. Flink ghi dữ liệu vào ClickHouse
+trước khi tiếp tục tiến trình; Offset Kafka được xác nhận theo
+Checkpoint. Khi thao tác ghi thất bại, Task bị lỗi để dữ liệu có thể
+được đọc lại. Để hạn chế bản ghi trùng lặp khi Replay, ClickHouse sử
+dụng \texttt{ReplacingMergeTree} với các khóa tự nhiên như
+\texttt{trade\_id} hoặc tổ hợp \texttt{symbol\ +\ ts}. Tuy nhiên,
+Deduplication của \texttt{ReplacingMergeTree} diễn ra thông qua quá
+trình Merge. Vì vậy, việc đọc dữ liệu cần sử dụng những cách truy vấn
+phù hợp như \texttt{argMax(...)} hoặc \texttt{FINAL} khi cần kết quả đã
+khử trùng lặp.
+
+\section{2.5. Công nghệ xử lý dữ liệu luồng -- Apache
+Flink}\label{cuxf4ng-nghux1ec7-xux1eed-luxfd-dux1eef-liux1ec7u-luux1ed3ng-apache-flink}
+
+\subsection{2.5.1. Tổng quan về Apache
+Flink}\label{tux1ed5ng-quan-vux1ec1-apache-flink}
+
+Apache Flink là một nền tảng xử lý dữ liệu phân tán mã nguồn mở, được
+thiết kế để xử lý dữ liệu luồng (Stream Processing) và dữ liệu theo lô
+(Batch Processing). Flink sử dụng mô hình thực thi dựa trên luồng dữ
+liệu (Dataflow), trong đó các phép xử lý được tổ chức thành một đồ thị
+có hướng. Dữ liệu đi qua các thành phần xử lý theo một quy trình được
+xác định trước. Theo nghiên cứu \emph{Apache Flink: Stream and Batch
+Processing in a Single Engine} của Carbone và cộng sự (2015), Flink cung
+cấp một mô hình thực thi thống nhất cho nhiều loại bài toán, bao gồm xử
+lý luồng liên tục, phân tích dữ liệu thời gian thực và xử lý dữ liệu
+lịch sử.
+
+Trong hệ thống Big Data, Apache Flink đảm nhiệm vai trò xử lý dữ liệu
+sau khi được tiếp nhận từ các hệ thống truyền tải như Kafka. Các chức
+năng chính:
+
+\begin{itemize}
+\tightlist
+\item
+  Tiếp nhận dữ liệu từ nhiều nguồn.
+\item
+  Phân tích và chuyển đổi cấu trúc dữ liệu.
+\item
+  Lọc và chuẩn hóa dữ liệu.
+\item
+  Thực hiện các phép tính trên luồng.
+\item
+  Quản lý trạng thái xử lý.
+\item
+  Xử lý dữ liệu theo cửa sổ thời gian.
+\item
+  Hỗ trợ phục hồi sau sự cố.
+\end{itemize}
+
+\subsection{2.5.2. Kiến trúc tổng quan của Apache
+Flink}\label{kiux1ebfn-truxfac-tux1ed5ng-quan-cux1ee7a-apache-flink}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/610c30510494cd5276218bbf28f8255709ce8426.jpg}}
+\caption{Insights from Paper: Apache Flink: Stream and Batch Processing
+in a Single Engine}
+\end{figure}
+
+Kiến trúc Flink bao gồm các thành phần chính sau:
+
+\textbf{a. Client}
+
+Client chịu trách nhiệm xây dựng và gửi chương trình xử lý đến Flink
+Cluster. Chương trình được biểu diễn dưới dạng một Job, bao gồm các phép
+xử lý và quan hệ phụ thuộc giữa chúng.
+
+\textbf{b. JobManager}
+
+JobManager là thành phần điều phối hoạt động của Job.
+
+Các nhiệm vụ chính: - Tiếp nhận Job. - Lập lịch thực thi. - Phân phối
+Task đến TaskManager. - Điều phối Checkpoint. - Quản lý trạng thái thực
+thi của Job. - Phối hợp quá trình phục hồi khi có lỗi.
+
+\textbf{c.~TaskManager}
+
+TaskManager là thành phần thực hiện các công việc xử lý dữ liệu. Một
+Flink Cluster có thể có nhiều TaskManager. Mỗi TaskManager cung cấp các
+Task Slot để chạy các tác vụ xử lý song song.
+
+\textbf{d.~Task Slot}
+
+Task Slot là đơn vị tài nguyên logic được sử dụng để phân bổ khả năng
+thực thi các Task trên TaskManager. Việc phân chia Task Slot giúp Flink
+quản lý tài nguyên và phân phối công việc trong Cluster.
+
+\subsection{2.5.3. Mô hình xử lý
+Dataflow}\label{muxf4-huxecnh-xux1eed-luxfd-dataflow}
+
+Flink biểu diễn chương trình xử lý dưới dạng một đồ thị luồng dữ liệu
+(Dataflow Graph).
+
+Một Dataflow Graph bao gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Source: thành phần tiếp nhận dữ liệu.
+\item
+  Transformation: thành phần thực hiện các phép biến đổi.
+\item
+  Sink: thành phần ghi kết quả ra hệ thống đích.
+\end{itemize}
+
+Ví dụ:
+
+\begin{verbatim}
+Kafka Source
+     |
+     v
+Deserialize
+     |
+     v
+Validate
+     |
+     v
+Transform
+     |
+     v
+Batch / Sink
+     |
+     v
+ClickHouse
+\end{verbatim}
+
+Trong đó:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Thành phần & Chức năng \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Source & Đọc sự kiện từ Kafka \\
+Deserialize & Giải mã dữ liệu \\
+Validate & Kiểm tra tính hợp lệ \\
+Transform & Chuẩn hóa và chuyển đổi \\
+Sink & Ghi dữ liệu vào ClickHouse \\
+\end{longtable}
+}
+
+Dataflow Graph có thể được thực thi song song bằng cách tạo nhiều
+Subtask. Mỗi Subtask đảm nhiệm một phần công việc trong quá trình xử lý.
+
+\subsection{2.5.4. DataStream API}\label{datastream-api}
+
+DataStream API là API của Flink được sử dụng để xây dựng các ứng dụng xử
+lý dữ liệu luồng.
+
+Một số phép biến đổi cơ bản:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1940}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8060}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phép biến đổi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Chức năng
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+map() & Biến đổi từng phần tử \\
+filter() & Lọc phần tử theo điều kiện \\
+flatMap() & Một phần tử đầu vào có thể tạo ra nhiều phần tử đầu ra \\
+keyBy() & Phân nhóm dữ liệu theo khóa \\
+reduce() & Kết hợp dữ liệu theo phép rút gọn \\
+process() & Thực hiện logic xử lý tùy chỉnh \\
+window() & Phân chia dữ liệu theo cửa sổ \\
+\end{longtable}
+}
+
+Ví dụ minh họa bằng PyFlink:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{stream }\OperatorTok{=}\NormalTok{ (}
+\NormalTok{    source\_stream}
+\NormalTok{    .}\BuiltInTok{filter}\NormalTok{(}\KeywordTok{lambda}\NormalTok{ event: event[}\StringTok{"price"}\NormalTok{] }\OperatorTok{\textgreater{}} \DecValTok{0}\NormalTok{)}
+\NormalTok{    .}\BuiltInTok{map}\NormalTok{(}\KeywordTok{lambda}\NormalTok{ event: \{}
+        \StringTok{"symbol"}\NormalTok{: event[}\StringTok{"symbol"}\NormalTok{],}
+        \StringTok{"price"}\NormalTok{: event[}\StringTok{"price"}\NormalTok{]}
+\NormalTok{    \})}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Trong ví dụ trên:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{source\_stream} là luồng dữ liệu đầu vào.
+\item
+  \texttt{filter()} loại bỏ những sự kiện có giá trị giá không hợp lệ.
+\item
+  \texttt{map()} chuyển đổi sự kiện sang cấu trúc dữ liệu mới.
+\end{enumerate}
+
+\subsection{2.5.5. Event Time và Processing
+Time}\label{event-time-vuxe0-processing-time}
+
+Trong hệ thống xử lý dữ liệu luồng, thời gian là một yếu tố quan trọng
+vì các phép tính thường được thực hiện dựa trên thời điểm sự kiện xảy
+ra. Flink phân biệt các khái niệm thời gian sau:
+
+\textbf{a. Event Time}
+
+Event Time là thời điểm sự kiện thực sự xảy ra tại nguồn dữ liệu. Ví dụ:
+một giao dịch được tạo vào lúc 10:00:05.
+
+\textbf{b. Processing Time}
+
+Processing Time là thời điểm hệ thống xử lý sự kiện. Ví dụ: giao dịch
+xảy ra lúc 10:00:05 nhưng đến Flink lúc 10:00:08, do đó Processing Time
+là 10:00:08.
+
+\textbf{c.~Ingestion Time}
+
+Ingestion Time là thời điểm sự kiện được tiếp nhận vào hệ thống xử lý.
+Ba khái niệm này có thể được phân biệt như sau:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Loại thời gian & Ý nghĩa & Ví dụ \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Event Time & Thời điểm sự kiện xảy ra & 10:00:05 \\
+Ingestion Time & Thời điểm hệ thống tiếp nhận & 10:00:07 \\
+Processing Time & Thời điểm sự kiện được xử lý & 10:00:08 \\
+\end{longtable}
+}
+
+Sự khác biệt giữa Event Time và Processing Time đặc biệt quan trọng
+trong các hệ thống có độ trễ mạng hoặc dữ liệu đến không đúng thứ tự. Ví
+dụ, một giao dịch xảy ra lúc 10:00:05 có thể đến hệ thống sau một giao
+dịch xảy ra lúc 10:00:06. Nếu chỉ dựa vào Processing Time, thứ tự xử lý
+sẽ khác với thứ tự sự kiện thực tế. Vì vậy, Event Time thường được sử
+dụng trong các bài toán cần phân tích chính xác theo thời điểm phát sinh
+sự kiện.
+
+\subsection{2.5.6. Watermark và xử lý dữ liệu đến
+muộn}\label{watermark-vuxe0-xux1eed-luxfd-dux1eef-liux1ec7u-ux111ux1ebfn-muux1ed9n}
+
+Watermark là cơ chế giúp Flink theo dõi mức độ tiến triển của Event Time
+trong một luồng dữ liệu. Trong môi trường phân tán, các sự kiện không
+nhất thiết được tiếp nhận theo đúng thứ tự thời gian. Vì vậy, hệ thống
+cần một cơ chế ước lượng thời điểm mà các sự kiện cũ hơn đã được tiếp
+nhận tương đối đầy đủ. Giả sử hệ thống tạo ra:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Sự kiện & Event Time & Processing Time \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 10:00:01 & 10:00:02 \\
+B & 10:00:03 & 10:00:04 \\
+C & 10:00:02 & 10:00:05 \\
+D & 10:00:04 & 10:00:06 \\
+\end{longtable}
+}
+
+Sự kiện C đến sau B mặc dù có Event Time nhỏ hơn.
+
+Nếu hệ thống sử dụng Processing Time để phân nhóm thì sự kiện C sẽ được
+xử lý theo thời điểm đến. Nếu sử dụng Event Time, sự kiện C cần được đặt
+vào khoảng thời gian tương ứng với 10:00:02. Watermark hỗ trợ việc xác
+định tiến độ Event Time để hệ thống quyết định khi nào một cửa sổ có thể
+được kích hoạt hoặc hoàn tất. Một Watermark có giá trị \(t\) biểu thị
+rằng hệ thống xem Event Time đã tiến triển đến \(t\), theo giả định
+không còn sự kiện mới có timestamp nhỏ hơn hoặc bằng \(t\) sẽ đến. Đây
+là một giả định vận hành, không phải sự đảm bảo tuyệt đối rằng không còn
+sự kiện đến muộn.
+
+\subsection{2.5.7. Window Processing}\label{window-processing}
+
+Window Processing là kỹ thuật chia một luồng dữ liệu liên tục thành các
+nhóm sự kiện theo những điều kiện xác định, thường dựa trên thời gian
+hoặc số lượng phần tử. Ví dụ, hệ thống có thể tính giá trung bình của
+một tài sản trong từng khoảng thời gian một phút. Các loại Window phổ
+biến:
+
+\textbf{a. Tumbling Window}
+
+Tumbling Window chia dữ liệu thành các cửa sổ có kích thước cố định và
+không chồng lấn. Ví dụ: các cửa sổ một phút:
+
+\begin{verbatim}
+|---- 1 phút ----|---- 1 phút ----|---- 1 phút ----|
+      Window 1         Window 2         Window 3
+\end{verbatim}
+
+\textbf{b. Sliding Window}
+
+Sliding Window có kích thước cố định nhưng được dịch chuyển theo một
+khoảng thời gian xác định. Vì vậy, các cửa sổ có thể chồng lấn. Ví dụ:
+cửa sổ 5 phút, cập nhật mỗi phút.
+
+\begin{verbatim}
+|-------- 5 phút --------|
+     |-------- 5 phút --------|
+          |-------- 5 phút --------|
+\end{verbatim}
+
+\textbf{c.~Session Window}
+
+Session Window nhóm các sự kiện dựa trên khoảng thời gian không hoạt
+động giữa các sự kiện. Ví dụ: các hoạt động giao dịch của một người dùng
+được xem là thuộc cùng một phiên nếu khoảng cách giữa hai sự kiện liên
+tiếp không vượt quá một khoảng thời gian xác định.
+
+\subsection{2.5.8. Stateful và Stateless
+Processing}\label{stateful-vuxe0-stateless-processing}
+
+Trong Flink, phép xử lý có thể được chia thành hai nhóm.
+
+\textbf{a. Stateless Processing}
+
+Mỗi sự kiện được xử lý độc lập mà không cần duy trì trạng thái từ các sự
+kiện trước. Ví dụ:
+
+\begin{itemize}
+\tightlist
+\item
+  Kiểm tra giá trị giá.
+\item
+  Chuyển đổi định dạng timestamp.
+\item
+  Chuẩn hóa tên trường.
+\item
+  Lọc dữ liệu không hợp lệ.
+\end{itemize}
+
+\textbf{b. Stateful Processing}
+
+Hệ thống duy trì trạng thái giữa các lần xử lý để phục vụ các phép tính
+cần thông tin lịch sử. Ví dụ:
+
+\begin{itemize}
+\tightlist
+\item
+  Tính tổng giao dịch.
+\item
+  Đếm số lượng sự kiện.
+\item
+  Tính trung bình theo cửa sổ.
+\item
+  Theo dõi trạng thái của một tài sản. So sánh:
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3059}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4706}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2235}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tiêu chí
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stateless
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Stateful
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Duy trì trạng thái & Không & Có \\
+Phụ thuộc dữ liệu trước đó & Không & Có \\
+Quản lý bộ nhớ & Thường đơn giản hơn & Phức tạp hơn \\
+Khôi phục trạng thái & Không cần khôi phục trạng thái nghiệp vụ & Cần cơ
+chế phục hồi \\
+Ví dụ & Filter, Map & Aggregation, Window \\
+\end{longtable}
+}
+
+\subsection{2.5.9. Checkpointing và Fault
+Tolerance}\label{checkpointing-vuxe0-fault-tolerance}
+
+Checkpointing là cơ chế lưu lại trạng thái của ứng dụng xử lý dữ liệu
+tại những thời điểm xác định. Khi một tác vụ gặp sự cố, hệ thống có thể
+sử dụng trạng thái đã lưu để khôi phục quá trình xử lý thay vì bắt đầu
+lại hoàn toàn.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/d61f3f6516ac82aecd56b658a235723556957592.jpg}}
+\caption{Flink State Management and Checkpointing \textbar{} Conduktor}
+\end{figure}
+
+Checkpoint trong Flink có thể bao gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Trạng thái của các Stateful Operator.
+\item
+  Vị trí đọc dữ liệu từ Source.
+\item
+  Metadata cần thiết để phục hồi Job.
+\end{itemize}
+
+Quy trình tổng quát:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  JobManager khởi tạo Checkpoint.
+\item
+  Các Barrier được phát ra trong luồng dữ liệu.
+\item
+  Các Operator lưu trạng thái tại thời điểm tương ứng.
+\item
+  Metadata của Checkpoint được hoàn tất.
+\item
+  Khi xảy ra lỗi, Flink phục hồi từ Checkpoint phù hợp.
+\end{enumerate}
+
+Checkpointing có vai trò quan trọng trong việc xây dựng các hệ thống xử
+lý dữ liệu có trạng thái và khả năng chịu lỗi.
+
+Tuy nhiên, cần phân biệt hai khái niệm: - \textbf{Checkpointing:} cơ chế
+lưu trạng thái và hỗ trợ phục hồi. - \textbf{Exactly-once:} mức đảm bảo
+kết quả xử lý logic, cần sự phối hợp giữa checkpoint và nguồn/đích dữ
+liệu.
+
+Chỉ bật Checkpoint không đồng nghĩa với việc toàn bộ hệ thống tự động
+đạt Exactly-once.
+
+\subsection{2.5.10. Vai trò của Apache Flink trong dự
+án}\label{vai-truxf2-cux1ee7a-apache-flink-trong-dux1ef1-uxe1n}
+
+Trong dự án, Flink được triển khai bằng PyFlink và đảm nhiệm việc xử lý
+dữ liệu sau khi được tiếp nhận từ Kafka.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Chức năng & Vai trò trong hệ thống \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kafka Source & Tiếp nhận dữ liệu từ Kafka \\
+Parsing & Phân tích dữ liệu đầu vào \\
+Transformation & Chuyển đổi dữ liệu \\
+Batching & Tổ chức thao tác ghi dữ liệu \\
+ClickHouse Sink & Ghi dữ liệu vào ClickHouse \\
+Error Handling & Xử lý bản ghi lỗi \\
+Dead Letter & Ghi lại dữ liệu không thể phân tích \\
+\end{longtable}
+}
+
+Một đặc điểm quan trọng của bản triển khai hiện tại là cơ chế xử lý lỗi
+không loại bỏ âm thầm các bản ghi không hợp lệ. Thay vào đó, các bản ghi
+lỗi được ghi vào bảng \texttt{analytics.pipeline\_errors}, bao gồm thông
+tin Topic, lỗi và một phần nội dung dữ liệu gốc.
+
+\section{2.6. Hệ quản trị cơ sở dữ liệu phục vụ phân tích --
+ClickHouse}\label{hux1ec7-quux1ea3n-trux1ecb-cux1a1-sux1edf-dux1eef-liux1ec7u-phux1ee5c-vux1ee5-phuxe2n-tuxedch-clickhouse}
+
+\subsection{2.6.1. Tổng quan về
+ClickHouse}\label{tux1ed5ng-quan-vux1ec1-clickhouse}
+
+ClickHouse là hệ quản trị cơ sở dữ liệu dạng cột (Column-oriented
+Database Management System), được thiết kế để thực hiện các truy vấn
+phân tích trên tập dữ liệu lớn. Khác với những hệ quản trị cơ sở dữ liệu
+quan hệ truyền thống thường tổ chức lưu trữ theo hàng, ClickHouse sử
+dụng phương pháp lưu trữ theo cột. Cách tổ chức này đặc biệt hữu ích khi
+truy vấn chỉ cần đọc một số cột trong bảng có rất nhiều bản ghi. Ví dụ,
+một bảng giao dịch có 10 triệu bản ghi và 20 cột. Nếu truy vấn chỉ cần
+tính giá trung bình, hệ thống chỉ cần đọc các cột liên quan đến giá thay
+vì toàn bộ dữ liệu của từng hàng.
+
+ClickHouse được sử dụng trong đề tài để:
+
+\begin{itemize}
+\tightlist
+\item
+  Lưu trữ dữ liệu tài chính đã xử lý.
+\item
+  Tổ chức dữ liệu theo từng nhóm nghiệp vụ.
+\item
+  Thực hiện các truy vấn tổng hợp.
+\item
+  Xây dựng View phục vụ phân tích.
+\item
+  Cung cấp dữ liệu cho Grafana.
+\end{itemize}
+
+\subsection{2.6.2. OLTP và OLAP}\label{oltp-vuxe0-olap}
+
+Để hiểu lý do lựa chọn ClickHouse, cần phân biệt hai nhóm hệ thống cơ sở
+dữ liệu phổ biến: OLTP và OLAP.
+
+\textbf{a. OLTP -- Online Transaction Processing}
+
+OLTP là hệ thống xử lý giao dịch trực tuyến, tập trung vào việc thực
+hiện các thao tác giao dịch thường xuyên như: - Thêm dữ liệu. - Cập nhật
+dữ liệu. - Xóa dữ liệu. - Truy vấn một hoặc một số bản ghi cụ thể.
+
+Ví dụ: hệ thống quản lý đơn hàng, ngân hàng và giao dịch trực tuyến.
+
+\textbf{b. OLAP -- Online Analytical Processing}
+
+OLAP là hệ thống xử lý phân tích trực tuyến, tập trung vào việc truy vấn
+và tổng hợp dữ liệu với quy mô lớn. Ví dụ:
+
+\begin{itemize}
+\tightlist
+\item
+  Tính giá trung bình của một cổ phiếu trong một tháng.
+\item
+  Tổng hợp khối lượng giao dịch theo ngày.
+\item
+  So sánh mức độ biến động của nhiều tài sản.
+\item
+  Phân tích dữ liệu lịch sử theo nhiều chiều.
+\end{itemize}
+
+\subsection{2.6.3. So sánh OLTP và
+OLAP}\label{so-suxe1nh-oltp-vuxe0-olap}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2967}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4176}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tiêu chí
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+OLTP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+OLAP
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mục tiêu & Xử lý giao dịch & Phân tích dữ liệu \\
+Dữ liệu & Thường là dữ liệu hiện tại & Thường gồm dữ liệu lịch sử và
+hiện tại \\
+Truy vấn & Ngắn, có tính giao dịch & Phức tạp, tổng hợp \\
+Thao tác chính & Insert, Update, Delete & Scan, Aggregate, Group By \\
+Thiết kế lưu trữ & Thường theo hàng & Thường theo cột \\
+Khối lượng dữ liệu truy vấn & Nhỏ đến vừa & Có thể rất lớn \\
+Ứng dụng & Hệ thống giao dịch & Báo cáo, phân tích \\
+\end{longtable}
+}
+
+ClickHouse thuộc nhóm hệ thống được tối ưu cho OLAP.
+
+\subsection{2.6.4. Column-oriented
+Storage}\label{column-oriented-storage}
+
+Trong Row-oriented Storage, dữ liệu của một bản ghi được lưu trữ cùng
+nhau. Ví dụ:
+
+\begin{verbatim}
+Row 1: BTC, 95000, 100, 2026-01-01
+Row 2: ETH,  3200, 200, 2026-01-01
+Row 3: BTC, 96000, 150, 2026-01-02
+\end{verbatim}
+
+Trong Column-oriented Storage, dữ liệu được tổ chức theo từng cột:
+
+\begin{verbatim}
+Symbol:  BTC, ETH, BTC
+Price:   95000, 3200, 96000
+Volume:  100, 200, 150
+Date:    2026-01-01, 2026-01-01, 2026-01-02
+\end{verbatim}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/22f39304441c9140c8b3a710bbd4a9ee124f7aaf.jpg}}
+\caption{What Is a Columnar Database? \textbar{} QuestDB}
+\end{figure}
+
+Ưu điểm của Column-oriented Storage:
+
+\textbf{Thứ nhất, giảm lượng dữ liệu cần đọc}: Nếu truy vấn chỉ sử dụng
+một số cột, hệ thống không cần đọc toàn bộ dữ liệu của các cột còn lại.
+\textbf{Thứ hai, cải thiện khả năng nén dữ liệu} :Các giá trị trong cùng
+một cột thường có kiểu dữ liệu và đặc điểm tương đồng, giúp áp dụng
+những thuật toán nén hiệu quả.
+
+\textbf{Thứ ba, phù hợp với phép tổng hợp}: Các phép toán như
+\texttt{SUM()}, \texttt{AVG()}, \texttt{MIN()}, \texttt{MAX()} và
+\texttt{GROUP\ BY} thường được sử dụng nhiều trong hệ thống OLAP.
+
+Ví dụ:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT}
+\NormalTok{    symbol,}
+    \FunctionTok{AVG}\NormalTok{(price) }\KeywordTok{AS}\NormalTok{ average\_price}
+\KeywordTok{FROM}\NormalTok{ analytics.equities\_prices}
+\KeywordTok{GROUP} \KeywordTok{BY}\NormalTok{ symbol;}
+\end{Highlighting}
+\end{Shaded}
+
+Truy vấn này chỉ cần dữ liệu của hai cột \texttt{symbol} và
+\texttt{price} để thực hiện phép tổng hợp.
+
+\subsection{2.6.5. Kiến trúc
+MergeTree}\label{kiux1ebfn-truxfac-mergetree}
+
+MergeTree là một trong những nhóm Storage Engine quan trọng nhất của
+ClickHouse. MergeTree được thiết kế để xử lý lượng lớn dữ liệu, đặc biệt
+là dữ liệu được chèn liên tục. Thay vì ghi từng hàng và liên tục cập
+nhật toàn bộ cấu trúc lưu trữ, ClickHouse tổ chức dữ liệu thành các Data
+Part.
+
+Khi dữ liệu được Insert:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  ClickHouse tiếp nhận dữ liệu.
+\item
+  Dữ liệu được ghi thành một Data Part.
+\item
+  Các Data Part được sắp xếp theo khóa \texttt{ORDER\ BY}.
+\item
+  Các Data Part nhỏ được hợp nhất trong nền.
+\item
+  Hệ thống duy trì cấu trúc lưu trữ phục vụ truy vấn.
+\end{enumerate}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/9435a40fe5d9b4fdee4a4783b71be91fbb79ccef.jpg}}
+\caption{Table parts \textbar{} ClickHouse Docs}
+\end{figure}
+
+Các thành phần cấu hình quan trọng:
+
+\textbf{a. ORDER BY}
+
+Xác định thứ tự sắp xếp vật lý của dữ liệu trong mỗi Data Part. Đây cũng
+là cơ sở để xây dựng Sparse Primary Index. Việc lựa chọn cột
+\texttt{ORDER\ BY} ảnh hưởng đến hiệu quả truy vấn và khả năng loại bỏ
+những vùng dữ liệu không cần thiết.
+
+\textbf{b. PARTITION BY}
+
+Cho phép chia dữ liệu thành các Partition dựa trên một biểu thức. Ví dụ,
+dữ liệu có thể được phân vùng theo tháng:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{PARTITION} \KeywordTok{BY}\NormalTok{ toYYYYMM(ts)}
+\end{Highlighting}
+\end{Shaded}
+
+Điều này giúp tổ chức dữ liệu theo thời gian và hỗ trợ loại bỏ Partition
+không liên quan trong một số truy vấn.
+
+\textbf{c.~PRIMARY KEY}
+
+Trong MergeTree, Primary Key là chỉ mục thưa (Sparse Index), không có ý
+nghĩa hoàn toàn giống Primary Key trong các hệ quản trị quan hệ truyền
+thống. Nếu không khai báo riêng, Primary Key mặc định được lấy từ biểu
+thức \texttt{ORDER\ BY}.
+
+\textbf{d.~Data Parts}
+
+Data Part là đơn vị lưu trữ dữ liệu vật lý của MergeTree. Các Part được
+tạo ra trong quá trình Insert và có thể được hợp nhất trong nền.
+ClickHouse sử dụng cơ chế Merge để quản lý số lượng Part và tối ưu việc
+lưu trữ.
+
+\subsection{2.6.6. ReplacingMergeTree và
+Deduplication}\label{replacingmergetree-vuxe0-deduplication}
+
+ReplacingMergeTree là một biến thể của MergeTree, hỗ trợ loại bỏ các bản
+ghi có cùng khóa sắp xếp trong quá trình hợp nhất dữ liệu. Cơ chế này
+đặc biệt hữu ích khi dữ liệu được ghi lại do quá trình Replay hoặc
+Retry.
+
+Ví dụ:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Symbol & Timestamp & Price \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BTC & 10:00:00 & 95000 \\
+BTC & 10:00:00 & 95000 \\
+BTC & 10:00:01 & 95100 \\
+\end{longtable}
+}
+
+Hai bản ghi đầu tiên có cùng khóa tự nhiên. ReplacingMergeTree có thể
+giữ lại một bản ghi tương ứng khi các Part được hợp nhất.
+
+Tuy nhiên, cần lưu ý:
+
+\begin{itemize}
+\tightlist
+\item
+  Deduplication không nhất thiết diễn ra ngay sau khi Insert.
+\item
+  Các bản ghi trùng có thể cùng tồn tại trước khi Merge hoàn tất.
+\item
+  Kết quả truy vấn trực tiếp có thể vẫn chứa dữ liệu trùng.
+\item
+  \texttt{FINAL} có thể được sử dụng để áp dụng logic loại trùng khi
+  đọc, nhưng có chi phí hiệu năng.
+\item
+  \texttt{argMax()} có thể được sử dụng để lựa chọn giá trị tương ứng
+  với phiên bản hoặc timestamp lớn nhất trong một nhóm.
+\end{itemize}
+
+Dự án sử dụng ReplacingMergeTree để hỗ trợ khử trùng lặp khi Kafka và
+Flink Replay dữ liệu. Đây là một thiết kế quan trọng vì hệ thống lựa
+chọn cơ chế At-least-once thay vì khẳng định Exactly-once trên toàn bộ
+pipeline. \#\#\# 2.6.7. Asynchronous Insert
+
+Asynchronous Insert là cơ chế cho phép ClickHouse tiếp nhận các thao tác
+Insert nhỏ và gom chúng lại trước khi tạo Data Part. Nếu hệ thống liên
+tục Insert từng bản ghi nhỏ, số lượng Data Part có thể tăng nhanh, gây
+ra chi phí quản lý và hợp nhất dữ liệu. Asynchronous Insert giúp:
+
+\begin{itemize}
+\tightlist
+\item
+  Gom nhiều thao tác Insert.
+\item
+  Giảm số lượng Part được tạo ra.
+\item
+  Hạn chế chi phí ghi dữ liệu nhỏ lẻ.
+\item
+  Cải thiện hiệu quả ghi dữ liệu trong một số trường hợp.
+\end{itemize}
+
+Dự án sử dụng \texttt{async\_insert} phía máy chủ để gom các thao tác
+ghi nhỏ thành các Part lớn hơn.
+
+\subsection{2.6.8. View trong ClickHouse}\label{view-trong-clickhouse}
+
+View là một đối tượng cơ sở dữ liệu lưu trữ định nghĩa truy vấn SQL, cho
+phép người dùng truy vấn dữ liệu thông qua một cấu trúc logic. Trong hệ
+thống, View được sử dụng để tổ chức các phép biến đổi và tính toán phục
+vụ phân tích.
+
+Ví dụ:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{CREATE} \KeywordTok{VIEW}\NormalTok{ analytics.equities\_prices\_clean }\KeywordTok{AS}
+\KeywordTok{SELECT}
+\NormalTok{    symbol,}
+\NormalTok{    ts,}
+\NormalTok{    price,}
+\NormalTok{    volume}
+\KeywordTok{FROM}\NormalTok{ analytics.equities\_prices}
+\KeywordTok{WHERE}\NormalTok{ price }\OperatorTok{\textgreater{}} \DecValTok{0}\NormalTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+Một số lợi ích:
+
+\begin{itemize}
+\tightlist
+\item
+  Tái sử dụng logic truy vấn.
+\item
+  Giảm sự lặp lại của SQL.
+\item
+  Tách biệt dữ liệu lưu trữ và dữ liệu trình bày.
+\item
+  Tạo lớp dữ liệu phục vụ Dashboard.
+\end{itemize}
+
+Trong dự án, hai View quan trọng là:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{analytics.equities\_prices\_clean}: xử lý dữ liệu giá, khử
+  trùng lặp và loại bỏ các thanh giá không hợp lệ.
+\item
+  \texttt{analytics.equities\_indicators}: tính toán các chỉ báo kỹ
+  thuật từ dữ liệu đã lưu trữ.
+\end{itemize}
+
+Các chỉ báo được đề cập gồm SMA(20/50/200), Bollinger Bands, RSI(14),
+ATR(14), Returns, Volatility và trung bình khối lượng giao dịch. Các
+phép tính được thực hiện thông qua View thay vì một Job ghi dữ liệu chỉ
+báo riêng.
+
+\section{2.7. Công nghệ trực quan hóa và giám sát dữ liệu --
+Grafana}\label{cuxf4ng-nghux1ec7-trux1ef1c-quan-huxf3a-vuxe0-giuxe1m-suxe1t-dux1eef-liux1ec7u-grafana}
+
+\subsection{2.7.1. Tổng quan về
+Grafana}\label{tux1ed5ng-quan-vux1ec1-grafana}
+
+Grafana là nền tảng mã nguồn mở phục vụ trực quan hóa, phân tích và giám
+sát dữ liệu. Grafana có khả năng kết nối với nhiều nguồn dữ liệu khác
+nhau thông qua Data Source. Sau khi kết nối, người dùng có thể xây dựng
+Dashboard để biểu diễn dữ liệu dưới dạng biểu đồ, bảng và các chỉ số
+tổng hợp. Trong kiến trúc Big Data, Grafana thường được sử dụng ở tầng
+trình bày (Visualization Layer), giúp người dùng theo dõi kết quả xử lý
+mà không cần truy vấn trực tiếp cơ sở dữ liệu bằng những câu lệnh SQL
+phức tạp.
+
+\subsection{2.7.2. Các thành phần chính của
+Grafana}\label{cuxe1c-thuxe0nh-phux1ea7n-chuxednh-cux1ee7a-grafana}
+
+\textbf{a. Data Source}
+
+Data Source là nguồn dữ liệu mà Grafana sử dụng để thực hiện truy vấn.
+Một số nguồn dữ liệu phổ biến:
+
+\begin{itemize}
+\tightlist
+\item
+  Prometheus.
+\item
+  InfluxDB.
+\item
+  PostgreSQL.
+\item
+  MySQL.
+\item
+  Elasticsearch.
+\item
+  ClickHouse thông qua Data Source Plugin.
+\end{itemize}
+
+Trong dự án, Grafana được cấu hình kết nối với ClickHouse thông qua
+plugin \texttt{grafana-clickhouse-datasource}.
+
+\textbf{b. Dashboard}
+
+Dashboard là giao diện tập hợp nhiều thành phần trực quan hóa dữ liệu.
+
+Một Dashboard có thể bao gồm:
+
+\begin{itemize}
+\tightlist
+\item
+  Biểu đồ đường.
+\item
+  Biểu đồ cột.
+\item
+  Bảng dữ liệu.
+\item
+  Chỉ số tổng hợp.
+\item
+  Biểu đồ phân bố.
+\item
+  Bộ lọc thời gian.
+\end{itemize}
+
+\textbf{c.~Panel}
+
+Panel là một thành phần trực quan hóa riêng lẻ bên trong Dashboard. Mỗi
+Panel có thể sử dụng một truy vấn dữ liệu độc lập.
+
+\textbf{d.~Query}
+
+Query là câu lệnh hoặc yêu cầu được gửi đến Data Source nhằm lấy dữ liệu
+phục vụ trực quan hóa. Với ClickHouse, truy vấn có thể sử dụng SQL để
+tổng hợp dữ liệu theo thời gian, nhóm dữ liệu theo tài sản hoặc tính
+toán các chỉ số thống kê.
+
+\subsection{2.7.3. Grafana trong hệ thống Big
+Data}\label{grafana-trong-hux1ec7-thux1ed1ng-big-data}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{media/8d3c6d72d50df89a6ca1e3217a9935c764c4f069.jpg}}
+\caption{Grafana Labs Hackathon 2021: Meet Team Stonks `n Crypto
+\textbar{} Grafana Labs}
+\end{figure}
+
+Trong hệ thống được nghiên cứu, Grafana đảm nhiệm hai nhiệm vụ chính:
+\textbf{a. Market Analytics Dashboard} Dashboard này tập trung vào dữ
+liệu thị trường tài chính:
+
+\begin{itemize}
+\tightlist
+\item
+  Biến động giá cổ phiếu.
+\item
+  Giá tiền mã hóa.
+\item
+  Tỷ giá ngoại hối.
+\item
+  Chỉ số kinh tế.
+\item
+  Các chỉ báo kỹ thuật.
+\item
+  Khối lượng giao dịch.
+\end{itemize}
+
+\textbf{b. Pipeline Health Dashboard}
+
+Dashboard này tập trung vào việc quan sát trạng thái hệ thống:
+
+\begin{itemize}
+\tightlist
+\item
+  Trạng thái các dịch vụ.
+\item
+  Tình trạng tiếp nhận dữ liệu.
+\item
+  Dữ liệu mới nhất được lưu trữ.
+\item
+  Số lượng bản ghi lỗi.
+\item
+  Tình trạng hoạt động của Pipeline.
+\end{itemize}
+
+\subsection{2.7.4. Vai trò của trực quan hóa trong hệ thống Big
+Data}\label{vai-truxf2-cux1ee7a-trux1ef1c-quan-huxf3a-trong-hux1ec7-thux1ed1ng-big-data}
+
+Trực quan hóa không chỉ giúp người dùng quan sát kết quả phân tích mà
+còn hỗ trợ kiểm tra hoạt động của hệ thống.
+
+Ví dụ:
+
+\begin{itemize}
+\tightlist
+\item
+  Nếu dữ liệu không được cập nhật, có thể kiểm tra Kafka hoặc Flink.
+\item
+  Nếu số lượng bản ghi lỗi tăng, cần kiểm tra quá trình Parsing.
+\item
+  Nếu truy vấn mất nhiều thời gian, cần đánh giá cấu trúc lưu trữ và
+  cách thiết kế SQL.
+\item
+  Nếu dữ liệu có khoảng trống bất thường, cần kiểm tra nguồn dữ liệu và
+  quá trình thu thập.
+\end{itemize}
+
+Do đó, Grafana góp phần hỗ trợ quan sát hệ thống (System Observability)
+và kiểm tra tính liên tục của Data Pipeline. Tuy nhiên, Grafana không
+thay thế các hệ thống thu thập Metrics, Logs và Traces chuyên dụng. Mức
+độ giám sát thực tế phụ thuộc vào những nguồn dữ liệu được tích hợp.
+
+\section{2.8. Tổng hợp kiến thức và liên hệ với kiến trúc hệ
+thống}\label{tux1ed5ng-hux1ee3p-kiux1ebfn-thux1ee9c-vuxe0-liuxean-hux1ec7-vux1edbi-kiux1ebfn-truxfac-hux1ec7-thux1ed1ng}
+
+\subsection{2.8.1. Mối quan hệ giữa các công
+nghệ}\label{mux1ed1i-quan-hux1ec7-giux1eefa-cuxe1c-cuxf4ng-nghux1ec7}
+
+Các công nghệ trong đề tài không hoạt động độc lập mà được kết hợp thành
+một kiến trúc xử lý dữ liệu nhiều tầng.
+
+\section{Kiến trúc Big Data của đề
+tài}\label{kiux1ebfn-truxfac-big-data-cux1ee7a-ux111ux1ec1-tuxe0i}
+
+\textbf{Data Source Layer}
+
+Yahoo Finance · Binance · CoinGecko · SEC EDGAR · BLS · US Treasury ·
+Frankfurter
+
+\textbf{Data Ingestion Layer}
+
+Python Producers
+
+Thu thập và gửi dữ liệu
+
+\textbf{Messaging Layer}
+
+Apache Kafka
+
+Distributed Messaging · Partition · Replication
+
+\textbf{Processing Layer}
+
+Apache Flink / PyFlink
+
+Parsing · Transformation · Batching · Error Handling
+
+\textbf{Storage and Analytics Layer}
+
+ClickHouse
+
+MergeTree · ReplacingMergeTree · SQL Views · OLAP
+
+\textbf{Visualization Layer}
+
+Grafana
+
+Market Analytics · Pipeline Health
+
+\subsection{2.8.2. Vai trò của từng công nghệ trong kiến
+trúc}\label{vai-truxf2-cux1ee7a-tux1eebng-cuxf4ng-nghux1ec7-trong-kiux1ebfn-truxfac}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2105}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3395}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Công nghệ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lớp kiến trúc
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vai trò chính
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kiến thức Big Data liên quan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Python Producers & Ingestion & Thu thập dữ liệu & Data Ingestion \\
+Apache Kafka & Messaging & Truyền tải dữ liệu & Distributed Messaging \\
+Apache Flink & Processing & Xử lý dữ liệu luồng & Stream Processing \\
+ClickHouse & Storage & Lưu trữ và truy vấn & OLAP, Columnar Storage \\
+Grafana & Visualization & Trực quan hóa & Data Analytics \\
+\end{longtable}
+}
+
+\subsection{2.8.3. Triển khai thực
+tế}\label{triux1ec3n-khai-thux1ef1c-tux1ebf}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2436}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5256}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nội dung
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cơ sở lý thuyết
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Triển khai trong dự án
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Thu thập dữ liệu & Data Ingestion & 13 Producer \\
+Truyền tải phân tán & Kafka Cluster & 3 Broker \\
+Phân chia dữ liệu & Topic và Partition & 10 Topic, mỗi Topic có 3
+Partition \\
+Lưu giữ dữ liệu & Retention & 7 ngày cho tick, 30 ngày cho
+fundamentals \\
+Xử lý dữ liệu luồng & Stream Processing & PyFlink \\
+Chuyển đổi dữ liệu & Transformation & Parsing, validation và batching \\
+Xử lý lỗi & Error Handling & Dead-letter và \texttt{pipeline\_errors} \\
+Phân phối dữ liệu & Delivery Semantics & At-least-once \\
+Lưu trữ phân tích & Columnar Database & ClickHouse \\
+Khử trùng lặp & Deduplication & ReplacingMergeTree \\
+Trực quan hóa & Data Visualization & 2 Grafana Dashboard \\
+\end{longtable}
+}
+
+\subsection{2.8.5. Kết luận
+chương}\label{kux1ebft-luux1eadn-chux1b0ux1a1ng}
+
+Chương 2 đã trình bày những cơ sở lý thuyết quan trọng liên quan đến
+lĩnh vực Big Data Engineering, bao gồm đặc trưng của dữ liệu lớn, kiến
+trúc xử lý dữ liệu phân tán, các mô hình xử lý Batch và Stream, phương
+pháp thu thập và tích hợp dữ liệu, cũng như các công nghệ Apache Kafka,
+Apache Flink, ClickHouse và Grafana.
+
+Trong đó, Apache Kafka đóng vai trò trung gian truyền tải và phân phối
+dữ liệu; Apache Flink đảm nhiệm xử lý dữ liệu luồng; ClickHouse cung cấp
+nền tảng lưu trữ và truy vấn phân tích; Grafana hỗ trợ trực quan hóa và
+giám sát hoạt động của hệ thống.
+
+Việc kết hợp các công nghệ trên tạo thành một kiến trúc xử lý dữ liệu
+nhiều tầng, cho phép dữ liệu được thu thập từ nhiều nguồn, truyền tải
+qua hệ thống phân tán, xử lý liên tục và lưu trữ phục vụ phân tích.
+
+Các kiến thức được trình bày trong chương này là cơ sở để thực hiện việc
+phân tích yêu cầu, lựa chọn công nghệ và thiết kế kiến trúc hệ thống ở
+Chương 3.
+
+\section{2.9. Tài liệu tham khảo của
+chương}\label{tuxe0i-liux1ec7u-tham-khux1ea3o-cux1ee7a-chux1b0ux1a1ng}
+
+Các tài liệu dưới đây được sử dụng làm cơ sở xây dựng nội dung Chương 2.
+Nên thống nhất cách trích dẫn theo chuẩn IEEE trong toàn bộ báo cáo.
+
+\textbf{Tài liệu học thuật}
+
+{[}1{]} A. Gandomi and M. Haider, ``Beyond the hype: Big data concepts,
+methods, and analytics,'' \emph{International Journal of Information
+Management}, vol.~35, no. 2, pp.~137--144, 2015. DOI:
+\href{https://doi.org/10.1016/j.ijinfomgt.2014.10.007?utm_source=chatgpt.com}{10.1016/j.ijinfomgt.2014.10.007}.
+
+ScienceDirect+1
+
+{[}2{]} J. Kreps, N. Narkhede, and J. Rao, ``Kafka: A Distributed
+Messaging System for Log Processing,'' in \emph{Proceedings of the NetDB
+Workshop}, 2011.
+
+people.csail.mit.edu
+
+{[}3{]} P. Carbone, A. Katsifodimos, S. Ewen, V. Markl, S. Haridi, and
+K. Tzoumas, ``Apache Flink: Stream and Batch Processing in a Single
+Engine,'' \emph{Bulletin of the IEEE Computer Society Technical
+Committee on Data Engineering}, vol.~36, no. 4, pp.~28--38, 2015.
+
+Delft University Research Portal+1
+
+{[}4{]} T. Akidau et al., ``The Dataflow Model: A Practical Approach to
+Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded,
+Out-of-Order Data Processing,'' \emph{Proceedings of the VLDB
+Endowment}, vol.~8, no. 12, pp.~1792--1803, 2015. DOI:
+\href{https://doi.org/10.14778/2824032.2824076?utm_source=chatgpt.com}{10.14778/2824032.2824076}.
+
+{[}5{]} P. A. Boncz, M. L. Kersten, and S. Manegold, ``Breaking the
+Memory Wall in MonetDB,'' \emph{Communications of the ACM}, vol.~51, no.
+12, pp.~77--85, 2008.
+
+{[}6{]} D. J. Abadi, P. A. Boncz, and S. Harizopoulos, ``Column-Oriented
+Database Systems,'' \emph{Proceedings of the VLDB Endowment}, vol.~2,
+no. 2, pp.~1664--1665, 2009.
+
+\textbf{Tài liệu kỹ thuật chính thức}
+
+{[}7{]} Apache Software Foundation, \emph{Apache Kafka Documentation}.
+\href{https://kafka.apache.org/documentation/?utm_source=chatgpt.com}{\nolinkurl{https://kafka.apache.org/documentation/}}
+
+{[}8{]} Apache Software Foundation, \emph{Apache Flink Documentation}.
+\href{https://nightlies.apache.org/flink/flink-docs-stable/?utm_source=chatgpt.com}{\nolinkurl{https://nightlies.apache.org/flink/flink-docs-stable/}}
+
+{[}9{]} ClickHouse, \emph{ClickHouse Documentation}.
+\href{https://clickhouse.com/docs?utm_source=chatgpt.com}{\nolinkurl{https://clickhouse.com/docs}}
+
+{[}10{]} Grafana Labs, \emph{Grafana Documentation}.
+\href{https://grafana.com/docs/?utm_source=chatgpt.com}{\nolinkurl{https://grafana.com/docs/}}
+
+{[}11{]} tp1454, \emph{kafka-flink-clickhouse-grafana}, GitHub dự án.
+\href{https://github.com/tp1454/bigdata?utm_source=chatgpt.com}{\nolinkurl{https://github.com/tp1454/bigdata}}
+
+{[}1{]} A. Gandomi and M. Haider, ``Beyond the hype: Big data concepts,
+methods, and analytics,'' \emph{International Journal of Information
+Management}, vol.~35, no. 2, pp.~137--144, 2015.
+\href{https://doi.org/10.1016/j.ijinfomgt.2014.10.007?utm_source=chatgpt.com}{\nolinkurl{https://doi.org/10.1016/j.ijinfomgt.2014.10.007}}.
+
+{[}2{]} J. Kreps, N. Narkhede, and J. Rao, ``Kafka: A Distributed
+Messaging System for Log Processing,'' in \emph{Proceedings of the NetDB
+Workshop}, 2011.
+
+{[}3{]} P. Carbone et al., ``Apache Flink: Stream and Batch Processing
+in a Single Engine,'' \emph{Bulletin of the IEEE Computer Society
+Technical Committee on Data Engineering}, vol.~36, no. 4, pp.~28--38,
+2015.
+
+{[}4{]} T. Akidau et al., ``The Dataflow Model: A Practical Approach to
+Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded,
+Out-of-Order Data Processing,'' \emph{Proceedings of the VLDB
+Endowment}, vol.~8, no. 12, pp.~1792--1803, 2015.
+
+{[}5{]} tp1454, ``kafka-flink-clickhouse-grafana,'' GitHub Repository.
+\href{https://github.com/tp1454/bigdata?utm_source=chatgpt.com}{\nolinkurl{https://github.com/tp1454/bigdata}}.
+
+\end{document}

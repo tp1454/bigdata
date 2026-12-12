@@ -13,6 +13,8 @@ Usage:
 Optional experiment CSVs (figures are skipped when the file is missing):
     docs/data/throughput.csv   rate,produced_per_s,stored_per_s
     docs/data/failure.csv      scenario,success_pct,p95_ms
+    docs/experiments/data/e01_ingestion.csv, e02_flink.csv, e03_latency.csv,
+    e04_ramp*.csv, e05_inserts.csv, e06_query_perf.csv, e10_dedup.csv
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PLOTS = ROOT / "docs" / "plots"
 DATA = ROOT / "docs" / "data"
+EXP_DATA = ROOT / "docs" / "experiments" / "data"
 
 BLUE = "#0072B2"
 ORANGE = "#E69F00"
@@ -718,6 +721,211 @@ def fig_failure() -> Path:
     return save(fig, "fig09_failure")
 
 
+def _experiment_rows(name: str) -> list[dict]:
+    path = EXP_DATA / name
+    if not path.exists():
+        return []
+    with path.open() as handle:
+        return list(csv.DictReader(handle))
+
+
+def fig_ingestion() -> Path:
+    rows = _experiment_rows("e01_ingestion.csv")
+    if not rows:
+        print("skip ingestion: run scripts/experiments.py e01e02e03")
+        return PLOTS / "fig10_ingestion.svg"
+    offered = [float(row["rate"]) for row in rows]
+    messages = [float(row["kafka_messages_s"]) for row in rows]
+    stored = [float(row["stored_rows_s"]) for row in rows]
+
+    fig, (ax_kafka, ax_ch) = plt.subplots(1, 2, figsize=(9.4, 3.5))
+    ax_kafka.plot(offered, messages, marker="o", color=BLUE, linewidth=1.6)
+    ax_kafka.set_xlabel("offered load (crypto trades/s)")
+    ax_kafka.set_ylabel("Kafka messages/s")
+    ax_kafka.set_title("Kafka ingress (200 trades per message)")
+    for x, y in zip(offered, messages):
+        ax_kafka.annotate(f"{y:.1f}", (x, y), textcoords="offset points",
+                          xytext=(0, 6), ha="center", fontsize=7)
+
+    ax_ch.plot(offered, offered, linestyle="--", color=GREY, linewidth=1,
+               label="offered")
+    ax_ch.plot(offered, stored, marker="s", color=GREEN, linewidth=1.6,
+               label="stored")
+    ax_ch.set_xlabel("offered load (rows/s)")
+    ax_ch.set_ylabel("ClickHouse rows/s")
+    ax_ch.set_title("Stored throughput tracks the offer")
+    ax_ch.legend(frameon=False, fontsize=8)
+    return save(fig, "fig10_ingestion_throughput")
+
+
+def fig_flink_throughput() -> Path:
+    rows = _experiment_rows("e02_flink.csv")
+    if not rows:
+        print("skip flink: run scripts/experiments.py e01e02e03")
+        return PLOTS / "fig11_flink.svg"
+    offered = [float(row["rate"]) for row in rows]
+    process = [float(row["process_rows_s"]) for row in rows]
+    sink = [float(row["sink_rows_s"]) for row in rows]
+    lag = [float(row["lag_end"]) for row in rows]
+
+    fig, (ax_top, ax_bottom) = plt.subplots(
+        2, 1, figsize=(6.4, 4.8), sharex=True,
+        gridspec_kw={"height_ratios": [2.2, 1]},
+    )
+    ax_top.plot(offered, offered, linestyle="--", color=GREY, linewidth=1,
+                label="offered")
+    ax_top.plot(offered, process, marker="o", color=BLUE, linewidth=1.5,
+                label="parser output")
+    ax_top.plot(offered, sink, marker="s", color=GREEN, linewidth=1.3,
+                label="sink input")
+    ax_top.set_ylabel("rows/s")
+    ax_top.set_title("Flink processing throughput (exact counters)")
+    ax_top.legend(frameon=False, fontsize=8, loc="upper left")
+
+    ax_bottom.bar(offered, lag, width=max(offered) * 0.03, color=ORANGE)
+    ax_bottom.axhline(0, color=GREY, linewidth=0.8)
+    ax_bottom.set_ylabel("committed lag\n(messages)")
+    ax_bottom.set_xlabel("offered load (rows/s)")
+    return save(fig, "fig11_flink_throughput")
+
+
+def fig_latency() -> Path:
+    rows = _experiment_rows("e03_latency.csv")
+    if not rows:
+        print("skip latency: run scripts/experiments.py e01e02e03")
+        return PLOTS / "fig12_latency.svg"
+    offered = [float(row["rate"]) for row in rows]
+    series = (
+        ("p50", [float(row["p50_ms"]) for row in rows], BLUE, "o"),
+        ("p95", [float(row["p95_ms"]) for row in rows], ORANGE, "s"),
+        ("p99", [float(row["p99_ms"]) for row in rows], VERMILLION, "^"),
+        ("max", [float(row["max_ms"]) for row in rows], GREY, "."),
+    )
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
+    for label, values, color, marker in series:
+        ax.plot(offered, values, marker=marker, color=color, linewidth=1.4,
+                label=label, markersize=4)
+    ax.axhline(2000, color=GREY, linewidth=1, linestyle="--")
+    ax.text(max(offered), 2030, "2 s sink flush interval", ha="right",
+            fontsize=7, color=GREY)
+    ax.set_xscale("log")
+    ax.set_xlabel("offered load (rows/s, log scale)")
+    ax.set_ylabel("end-to-end latency (ms)")
+    ax.set_title("Producer timestamp to ClickHouse insert")
+    ax.legend(frameon=False, fontsize=8, ncol=4)
+    ax.set_ylim(0, max(2100, ax.get_ylim()[1]))
+    return save(fig, "fig12_e2e_latency")
+
+
+def fig_e04_ramp() -> Path:
+    rows = _experiment_rows("e04_ramp_low.csv") + _experiment_rows("e04_ramp.csv")
+    if not rows:
+        print("skip e04 ramp: run scripts/experiments.py e04")
+        return PLOTS / "fig13_e04_ramp.svg"
+    rows.sort(key=lambda row: float(row["offered_rate"]))
+    offered = [float(row["offered_rate"]) for row in rows]
+    published = [float(row["published_rate"]) for row in rows]
+    stored = [float(row["stored_rate"]) for row in rows]
+    ratios = [min(_stored_ratio(row), 1.02) for row in rows]
+
+    fig, (ax_top, ax_bottom) = plt.subplots(
+        2, 1, figsize=(6.4, 5.0), sharex=True,
+        gridspec_kw={"height_ratios": [2.2, 1]},
+    )
+    ax_top.plot(offered, offered, linestyle="--", color=GREY, linewidth=1,
+                label="offered")
+    ax_top.plot(offered, published, marker="o", color=BLUE, linewidth=1.5,
+                label="accepted by Kafka")
+    ax_top.plot(offered, stored, marker="s", color=GREEN, linewidth=1.5,
+                label="stored in ClickHouse")
+    ax_top.set_ylabel("rows/s")
+    ax_top.set_title("E04 ramp: no saturation up to 24k rows/s")
+    ax_top.legend(frameon=False, fontsize=8, loc="upper left")
+
+    ax_bottom.plot(offered, ratios, marker="o", color=VERMILLION, linewidth=1.4)
+    ax_bottom.axhline(0.99, color=GREY, linewidth=1, linestyle="--")
+    ax_bottom.set_ylim(0, 1.05)
+    ax_bottom.set_ylabel("stored / sent")
+    ax_bottom.set_xlabel("offered load (rows/s)")
+    return save(fig, "fig13_e04_ramp")
+
+
+def fig_inserts() -> Path:
+    rows = [row for row in _experiment_rows("e05_inserts.csv")
+            if row.get("scope") != "total"]
+    if not rows:
+        print("skip inserts: run scripts/experiments.py e05")
+        return PLOTS / "fig14_inserts.svg"
+    names = [row["scope"] for row in rows]
+    avg = [float(row["avg_ms"]) for row in rows]
+    p95 = [float(row["p95_ms"]) for row in rows]
+    batch = [float(row["rows_per_insert"]) for row in rows]
+
+    fig, ax = plt.subplots(figsize=(5.4, 3.4))
+    x = range(len(names))
+    width = 0.36
+    ax.bar([i - width / 2 for i in x], avg, width=width, color=BLUE,
+           label="average")
+    ax.bar([i + width / 2 for i in x], p95, width=width, color=ORANGE,
+           label="p95")
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(names, fontsize=8)
+    ax.set_ylabel("INSERT duration (ms)")
+    ax.set_title("ClickHouse batch insert duration")
+    for index, value in enumerate(batch):
+        ax.text(index, max(avg[index], p95[index]) + 2,
+                f"{value:,.0f} rows/insert", ha="center", fontsize=7)
+    ax.legend(frameon=False, fontsize=8)
+    ax.set_ylim(0, max(p95) * 1.35)
+    return save(fig, "fig14_clickhouse_inserts")
+
+
+def fig_queries() -> Path:
+    rows = [row for row in _experiment_rows("e06_query_perf.csv")
+            if not row.get("error") and float(row.get("warm_p50_server_ms") or 0) > 0]
+    if not rows:
+        print("skip queries: run scripts/experiments.py e06")
+        return PLOTS / "fig16_queries.svg"
+    rows.sort(key=lambda row: float(row["warm_p50_server_ms"]))
+    names = [row["query"] for row in rows]
+    values = [float(row["warm_p50_server_ms"]) for row in rows]
+    read = [int(row["warm_rows_read"]) for row in rows]
+
+    fig, ax = plt.subplots(figsize=(6.6, 3.8))
+    ax.barh(names, values, color=BLUE, height=0.6)
+    ax.set_xlabel("warm server execution time (ms, median)")
+    ax.set_title("ClickHouse query latency (5 runs, warm cache)")
+    for index, (value, rows_read) in enumerate(zip(values, read)):
+        ax.text(value + max(values) * 0.015, index,
+                f"{value:.1f} ms · {rows_read:,} rows", va="center", fontsize=7)
+    ax.set_xlim(0, max(values) * 1.55)
+    ax.tick_params(axis="y", labelsize=8)
+    return save(fig, "fig16_query_performance")
+
+
+def fig_dedup() -> Path:
+    rows = _experiment_rows("e10_dedup.csv")
+    if not rows:
+        print("skip dedup: run scripts/experiments.py e10")
+        return PLOTS / "fig15_dedup.svg"
+    row = rows[-1]
+    values = [int(row["physical_rows"]), int(row["unique_keys"]),
+              int(row["final_rows"])]
+    names = ["physical rows", "unique keys", "FINAL rows"]
+    fig, ax = plt.subplots(figsize=(5.2, 3.3))
+    ax.bar(names, values, color=[VERMILLION, BLUE, GREEN], width=0.55)
+    for index, value in enumerate(values):
+        ax.text(index, value + max(values) * 0.02, f"{value:,}", ha="center",
+                fontsize=8)
+    ax.set_ylabel("rows")
+    ax.set_title(
+        f"Replayed batch: {row['duplicate_pct']}% physical duplicates observed"
+    )
+    ax.tick_params(axis="x", labelsize=8)
+    ax.set_ylim(0, max(values) * 1.15)
+    return save(fig, "fig15_dedup_replay")
+
+
 FIGURES = {
     "pipeline": fig_pipeline,
     "retention": fig_retention,
@@ -730,6 +938,13 @@ FIGURES = {
     "compare": fig_ramp_compare,
     "throughput": fig_throughput,
     "failure": fig_failure,
+    "ingestion": fig_ingestion,
+    "flink": fig_flink_throughput,
+    "latency": fig_latency,
+    "e04": fig_e04_ramp,
+    "inserts": fig_inserts,
+    "queries": fig_queries,
+    "dedup": fig_dedup,
 }
 
 

@@ -1,0 +1,12 @@
+run 1: sent 10000 records in 20.0s (500.0 records/s)
+run 2: sent 10000 records in 20.0s (500.0 records/s)
+{
+  "symbol": "ETHUSDT",
+  "rate": 500,
+  "duration_s": 20.0,
+  "physical_rows": 13800,
+  "unique_keys": 10000,
+  "final_rows": 10000,
+  "duplicate_rows": 3800,
+  "duplicate_pct": 27.54
+}

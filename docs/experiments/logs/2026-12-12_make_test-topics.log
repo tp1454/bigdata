@@ -1,0 +1,31 @@
+# make test-topics — 2026-12-12T08:58:15Z
+=== Existing Topics ===
+__consumer_offsets
+crypto.market
+crypto.ohlcv
+crypto.trades
+equities.prices
+forex.rates
+fundamentals.actions
+fundamentals.filings
+fundamentals.insider
+fundamentals.statements
+institutional.holdings
+macro.indicators
+options.metrics
+reference.symbols
+
+=== Topic Stats (Partitions | Messages) ===
+equities.prices             6 partitions | 5741459 messages
+crypto.trades               6 partitions | 187273 messages
+crypto.ohlcv                6 partitions | 11159 messages
+crypto.market               6 partitions | 402 messages
+forex.rates                 6 partitions | 2312 messages
+macro.indicators            6 partitions | 1325 messages
+fundamentals.filings        6 partitions | 26 messages
+fundamentals.actions        6 partitions | 5834 messages
+fundamentals.statements     6 partitions | 7901 messages
+fundamentals.insider        6 partitions | 21162 messages
+options.metrics             6 partitions | 1440 messages
+institutional.holdings      6 partitions | 17 messages
+reference.symbols           6 partitions | 71940 messages

@@ -1,0 +1,24 @@
+# make smoke (retry) — 2026-12-12T08:59:31Z
+./scripts/smoke.sh
+ok: kafka
+ok: clickhouse
+ok: 4 flink jobs RUNNING
+ok: equities.prices, crypto.trades, crypto.ohlcv, crypto.market, forex.rates, macro.indicators, fundamentals.filings, fundamentals.actions, fundamentals.statements, fundamentals.insider, options.metrics, institutional.holdings, reference.symbols
+ok: clickhouse cluster (4 hosts)
+waiting 30s for new rows...
+ok: 7348506 -> 7349639 rows
+  equities_prices             5032847 rows
+  crypto_trades               2236925 rows
+  crypto_ohlcv                   4625 rows
+  crypto_market_data              402 rows
+  forex_rates                    2320 rows
+  macro_indicators                139 rows
+  company_filings                 879 rows
+  corporate_actions              1180 rows
+  fundamentals                  49151 rows
+  insider_transactions           3935 rows
+  options_metrics                1440 rows
+  institutional_holdings          260 rows
+  symbol_catalog                15592 rows
+  pipeline_errors                1910 rows
+smoke: PASS
